@@ -10,7 +10,7 @@ tags:
 
 Processing workflow for open star clusters captured with the [[Optolong-LPro]] broadband filter on the [[ASI2600MCPro]] (OSC camera). Optimised for **star-dominated fields with no extended nebulosity**: drizzle for clean stars, star/starless separation, dedicated bright-star halo control, and a colour-pop pass on the cluster members.
 
-> Builds on the broadband [[RGB-Workflow]] but reorders the pipeline around stars as the subject. For galaxies and reflection nebulae use [[RGB-Workflow]]; for emission nebulae with the Quad Band filter use [[QuadBand-OSC-Workflow]].
+> Builds on the broadband [[RGB-Workflow]] but reorders the pipeline around stars as the subject. This note is for **open** clusters (sparse fields, no bright core); for **globular** clusters (M13/M5/M3 — bright saturated core) use [[GlobularCluster-Workflow]]. For galaxies and reflection nebulae use [[RGB-Workflow]]; for emission nebulae with the Quad Band filter use [[QuadBand-OSC-Workflow]].
 
 > [!success] Validated end-to-end on [[Mel111-Coma]] — see [[2026-05-31-Processing]] (Ecc 0.63 → 0.38, FWHM −30 %, γ Com halo fixed). The settings below are the proven values from that run.
 

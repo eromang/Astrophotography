@@ -22,6 +22,22 @@ Topics to clarify via PixInsight YouTube channel videos or empirical testing. Wh
 
 [[HDR-Workflow]] references MAS but only mono camera examples have been reviewed. Need OSC-specific confirmation of parameter behavior — does color saturation disabled behave the same on Bayer data?
 
+**Source (2026-07-03):** [[Processing Omega Centauri in PixInsight and Lighthouse script]] (Neven Krčmarek clipping) shows **MAS run on OSC RGB data** with a **background reference** preview — contrast-recovery/intensity sliders used to tame a bright core glow while keeping star colour. Partial answer, not yet parametrised/validated on our own data.
+
+### Globular Cluster Core / Glow Processing — Missing Workflow
+
+**Search:** `globular cluster PixInsight`, `star core protection`, `highlight recovery cluster`, `globular core glow`
+
+[[OpenCluster-Workflow]] is explicitly for **open** clusters ("star-dominated fields with **no extended nebulosity**", validated on the open cluster [[Mel111-Coma]]). It has **no coverage of the globular-specific challenge: the bright saturated core / glow**. Yet [[M3]], [[M5-Rose]] and [[M13-Hercules]] are reachable from the balcony and already imaged — no dedicated workflow exists.
+
+**Deltas a globular workflow would need (vs OpenCluster):**
+- **Core / glow management at the stretch** — highlight + highlight-recovery + **star-core protection** to hold the saturated core without flattening the resolved outer members (the crux of globular editing).
+- **MAS on OSC** with background reference to control core glow — see the MAS-on-OSC gap above (same source).
+- **StarXTerminator caveat** — a dense globular core is partially stripped as "stars"; verify the starless/stars split before processing.
+- **Star colour in a dense field** — luminosity/star mask → vibrance; inverse magenta removal + green removal (touches the *CorrectMagentaStars on OSC* gap below).
+
+**Source:** [[Processing Omega Centauri in PixInsight and Lighthouse script]] (Neven Krčmarek clipping, 2026-07-03) — a full globular-cluster OSC RGB walkthrough. ⚠️ Uses **manual BN + ColorCalibration instead of SPCC** and his proprietary **Lighthouse** script (Patreon) — reconcile the *insights* with our SPCC-first, validated-icon pipeline; do **not** import his steps wholesale. Target (Ω Cen, dec −47°) is itself unreachable from Tuntange — techniques only.
+
 ### SPCC Combined Filter Curves for Quad Band — Partially Resolved
 
 **Search:** `SPCC combined filter curves`, `SPCC dual band`, `SPCC quad band OSC`
