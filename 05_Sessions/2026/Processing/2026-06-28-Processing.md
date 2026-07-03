@@ -51,7 +51,7 @@ Full reprocess of [[NGC7000-North-America]] — **Priority A** in [[Reprocessing
 **Phase 1 — WBPP** ([[RGB-Workflow#WBPP (Weighted Batch Pre-Processing)]])
 - [ ] Calibration: Dark `masterDark 300s`, Flat `masterFlat LPro 10ms`, Bias/DarkFlat `masterDarkFlat 0.01s` + `masterBias 0.0ms`
 - [ ] Master Dark **Optimize = OFF** (mixed-temp handling — see detailed section below)
-- [ ] Cosmetic Correction: **Automatic, Hot σ 3.0 · Cold σ 3.0** (tightened for the 41 cold subs) · DeBayer **VNG**
+- [ ] Cosmetic Correction: **Automatic, High sigma 10** (vault standard) · DeBayer **VNG** — the cold-sub holes are handled at **integration (Sigma Low)**, not CC
 - [ ] Drizzle **2×**, Drop shrink 0.90, Function Square
 - [ ] Subframe Weighting: PSF Signal Weight · Image Registration + **Distortion Correction** (4000 spline pts) · Local Normalization ON
 - [ ] Integration: Winsorized Sigma Clipping, Sigma High 1.9, Large-Scale rejection High (layers 2, growth 2)
@@ -73,7 +73,10 @@ Full reprocess of [[NGC7000-North-America]] — **Priority A** in [[Reprocessing
 
 #### Result Notes
 
--
+- **WBPP run 2026-06-28→29, 4h06m, success.** 288 calibrated → 4 bad-frame rejected → **283 registered + integrated** (1 registration fail). Final stack = **283/288 (~23.6h)**, Drizzle 2×, autocrop.
+- **Master:** `Results/master/masterLight_..._RGB_drizzle_2x_autocrop.xisf` — 11748×7478×3, **1.551 "/px**, **WCS SOLVED**, FILTER LPro ✓, FWHM **4.02 px** (≈6.2″), ecc **0.52**.
+- Calibration verified via the Calibration Flow Diagram: `light − dark ÷ flat`, filter LPro matched, 288 active. Option A (no dark optimization) — no cold-sub artifacts flagged at integration.
+- → Linear: **skip ImageSolver** (WCS already present); re-measure PSF after BlurX Correct-Only for the Sharpen pass.
 
 ## Calibration Frames Used
 
