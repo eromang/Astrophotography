@@ -22,3 +22,10 @@
     - **Monture** — [ZWO AM3N](https://www.astroshop.eu/equatorial-with-goto/zwo-mount-am3n-harmonic-equatorial/p,87038) : harmonique, **8 kg sans contrepoids** (rig RedCat 91 ≈ 6,3 kg → marge, zéro CW), tête 4,1 kg, natif ASIAIR. ~€600 tête / ~€1 000 avec trépied TC40. La [[iOptron-CEM26|CEM26]] actuelle (~5,4 kg) est **trop juste** pour le RedCat 91 → d'où l'upgrade.
     - AM5N (15 kg) = seulement si un jour un scope **plus lourd que RedCat** (SCT/RC) — sinon surdimensionné.
     - ⚠️ La gamme RedCat plafonne à 448 mm (widefield) — pour les **petites galaxies** (1 000 mm+), ce serait une autre classe de scope/monture, hors trajectoire WO.
+
+- **Alternative « grosse ambition » — [William Optics Ultra-Cat 131](https://williamoptics.com/products/ultra-cat-131) + ZWO AM5N** (~**€5 000-6 000**). Change de catégorie : vrai scope **galaxies / haute résolution**, plus un complément du 51.
+    - **OTA** — 131 mm / **648 mm f/4.9**, Petzval 5 éléments, cercle image **60 mm** (full-frame), WIFD/EAF. Poids listé 16 kg (brut ; OTA ~8-9 kg à confirmer). Édition 30e anniversaire, **sortie été 2026** (série limitée, prix non publié → ~€3 500-4 500 estimé).
+    - **Avec 2600 :** **1,2 ''/px**, champ **2,1×1,4°**, ×6,6 de lumière vs le 51 → M51/M104/M106 détaillées, globulaires bien résolus.
+    - **Monture : AM5N obligatoire** (15 kg sans CW ; rig ~11-12 kg) — l'[[#Moyen terme / épargne|AM3N]] ne suffit **pas**.
+    - ⚠️ Contreparties : ~2× le budget du 91, **moins grab-and-go** (lourd), et **perd l'ultra-grand-champ** (M31 entière / Veil complet ne rentrent plus dans 2,1° — garder le 51 pour ça). Doublon widefield avec le 51.
+    - **TODO au lancement (été 2026) :** chiffrer le projet complet avec prix du jour (OTA + AM5N + trépied), vérifier dispo série limitée.
