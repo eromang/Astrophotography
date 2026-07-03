@@ -9,6 +9,9 @@
       "Bash(git push -f*)",
       "Bash(git clean -f*)",
       "Bash(chmod -R 777*)"
+    ],
+    "ask": [
+      "Bash(git push*)"
     ]
   }
 }
