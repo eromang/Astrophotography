@@ -12,4 +12,5 @@
     - **Backfocus RedCat 51 OK :** 59.7 − 17.5 ([[ASI2600MCPro]]) − 20 (EFW) = **22.2 mm** d'espaceurs à répartir. Cf. [[RedCat-51#Backfocus Configuration]].
     - **Bonus :** renseigne le mot-clé FITS `FILTER` aujourd'hui vide (fin du label « NoFilter » dans WBPP).
     - Variante **5 slots** (540g) suffisante — 3 filtres possédés, marge ; la 7×2'' ne se justifie qu'en SHO mono.
-    - Adaptateurs de filetage M54→M48/M42 **inclus** dans la boîte ; **non inclus** → **kit de bagues M48 (~22 mm)** pour combler le tirage, + option **tilt adapter M48 5 mm** (corrige l'excentricité résiduelle/tilt notée sur les amas). OAG-L : inutile (guidage par lunette-guide).
+    - **Bagues : quasi rien à acheter.** L'extender **21 mm** fourni avec le [[ASI2600MCPro#In-box adapters / backfocus parts|2600]] couvre 21 des 22,2 mm → il ne manque que **~1,2 mm de shims fins M48** (0,8 + 0,4). ⚠️ Inventorier d'abord le train physique actuel (bagues déjà possédées au-delà de la boîte) — l'achat peut tomber à zéro.
+    - Adaptateurs de filetage M54→M48/M42 **inclus** avec l'EFW. Option **tilt adapter M48 5 mm** (corrige l'excentricité résiduelle/tilt notée sur les amas). OAG-L : inutile (guidage par lunette-guide).

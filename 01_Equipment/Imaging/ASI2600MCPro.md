@@ -79,6 +79,21 @@ Gain 100 is the **unity gain** point for the IMX571 where 1 electron = 1 ADU. Th
 | Buffer memory | 256 MB DDR3 RAM |
 | Frame rate (full resolution) | 3.5 fps |
 
+### In-box adapters / backfocus parts
+
+Supplied in the camera bag (see [[#Technical Charts|Camera Bag Contents]] image):
+
+| Part | Thread | Optical length |
+|------|--------|----------------|
+| Camera body (flange → sensor) | T2 / M42×0.75 male front | 17.5 mm |
+| M42–M42 extender | M42 male/female | **21 mm** |
+| M42–M48 extender | M42/M48 | **16.5 mm** |
+| M48–M42 adapter | thread converter | ~0 mm |
+
+- **Standard 55 mm solution:** camera 17.5 + 16.5 + 21 = **55 mm** — the two extenders are sized precisely for this.
+- **[[RedCat-51]] (59.7 mm) + [[ToBuy#Filter wheel|ZWO EFW]] (20 mm):** need 22.2 mm of spacing → the owned **21 mm extender covers 21 mm**; only **~1.2 mm of M48 fine shims** left to add (camera↔EFW side takes the 21 mm M42 extender; RedCat↔EFW side takes the M48 shim). The 16.5 mm extender is unused in that config.
+- ⚠️ The current no-EFW train already reaches 59.7 mm, so **extra spacers beyond this box are likely already owned** — inventory the physical train before ordering anything.
+
 ---
 
 ## Imaging Performance
