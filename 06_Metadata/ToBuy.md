@@ -8,7 +8,7 @@
 
 ## Filter wheel
 
-- [ZWO EFW 5×2''](https://www.astroshop.eu/filter-wheels-filter-sliders/zwo-efw-5x2-/p,64911) — **€259 TTC (Astroshop)** — _(ZWO direct [$299](https://www.zwoastro.com/product/efw-filter-wheels/) ≈ €275 + TVA/douane à l'import US → Astroshop meilleur pour l'UE)_ — roue à filtres électronique (« rotateur de filtres automatique »). Automatise le passage [[Antlia-FQuad]] ↔ [[Optolong-LPro]] ↔ [[Optolong-LeNhance]] (filtres 2'' montés, Ø50.8mm / M48×0.75, épaisseur zone optique ≤7mm), piloté par l'ASIAIR.
+- [ZWO EFW 5×2'' — nouvelle gén USB-C (`EFW-5×2-25`)](https://www.astroshop.eu/filter-wheels-filter-sliders/zwo-filter-wheel-efw-5x-2-/p,88228) — **€449 TTC (Astroshop, en stock 24 h)** — _(⚠️ l'ancienne fiche à [€259](https://www.astroshop.eu/filter-wheels-filter-sliders/zwo-efw-5x2-/p,64911) = gén USB 2.0 **discontinuée**. Comparatif nouvelle gén : Teleskop-Express €478 ; ZWO direct ~$299 mais **backorder mai + TVA/douane import + pas de garantie UE** → Astroshop = meilleure option en stock UE.)_ — roue à filtres électronique (« rotateur de filtres automatique »). Automatise le passage [[Antlia-FQuad]] ↔ [[Optolong-LPro]] ↔ [[Optolong-LeNhance]] (filtres 2'' montés, Ø50.8mm / M48×0.75, épaisseur zone optique ≤7mm), piloté par l'ASIAIR.
     - **Backfocus RedCat 51 OK :** 59.7 − 17.5 ([[ASI2600MCPro]]) − 20 (EFW) = **22.2 mm** d'espaceurs à répartir. Cf. [[RedCat-51#Backfocus Configuration]].
     - **Bonus :** renseigne le mot-clé FITS `FILTER` aujourd'hui vide (fin du label « NoFilter » dans WBPP).
     - Variante **5 slots** (540g) suffisante — 3 filtres possédés, marge ; la 7×2'' ne se justifie qu'en SHO mono.
