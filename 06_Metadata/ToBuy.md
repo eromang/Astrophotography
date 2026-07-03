@@ -14,3 +14,11 @@
     - Variante **5 slots** (540g) suffisante — 3 filtres possédés, marge ; la 7×2'' ne se justifie qu'en SHO mono.
     - **Bagues : quasi rien à acheter.** L'extender **21 mm** fourni avec le [[ASI2600MCPro#In-box adapters / backfocus parts|2600]] couvre 21 des 22,2 mm → il ne manque que **~1,2 mm de shims fins M48** (0,8 + 0,4). ⚠️ Inventorier d'abord le train physique actuel (bagues déjà possédées au-delà de la boîte) — l'achat peut tomber à zéro.
     - Adaptateurs de filetage M54→M48/M42 **inclus** avec l'EFW. Option **tilt adapter M48 5 mm** (corrige l'excentricité résiduelle/tilt notée sur les amas). OAG-L : inutile (guidage par lunette-guide).
+
+## Moyen terme / épargne
+
+- **Objectif « portée » — RedCat 91 + ZWO AM3N** (~**€3 300–3 500**, ou bundle officiel WO). Reste tout WO/ZWO, natif ASIAIR. Débloque une vraie capacité que le [[RedCat-51]] (250 mm) ne fait pas : cadrage serré de grandes nébuleuses + grosses galaxies.
+    - **OTA** — [William Optics RedCat 91 WIFD](https://www.astroshop.eu/telescopes/william-optics-apochromatic-refractor-ap-91-448-redcat-91-wifd-ota/p,85222) : 91 mm / **448 mm f/4.9**, Petzval 5 éléments (pas de réglage backfocus), OTA 4,72 kg. ~$2 598 / ~€2 500. Review Peter Zelinka (cf. [[Resources]]) + [AstroBackyard](https://astrobackyard.com/redcat-91-review/).
+    - **Monture** — [ZWO AM3N](https://www.astroshop.eu/equatorial-with-goto/zwo-mount-am3n-harmonic-equatorial/p,87038) : harmonique, **8 kg sans contrepoids** (rig RedCat 91 ≈ 6,3 kg → marge, zéro CW), tête 4,1 kg, natif ASIAIR. ~€600 tête / ~€1 000 avec trépied TC40. La [[iOptron-CEM26|CEM26]] actuelle (~5,4 kg) est **trop juste** pour le RedCat 91 → d'où l'upgrade.
+    - AM5N (15 kg) = seulement si un jour un scope **plus lourd que RedCat** (SCT/RC) — sinon surdimensionné.
+    - ⚠️ La gamme RedCat plafonne à 448 mm (widefield) — pour les **petites galaxies** (1 000 mm+), ce serait une autre classe de scope/monture, hors trajectoire WO.
