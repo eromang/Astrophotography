@@ -52,6 +52,7 @@ Tests: scripts/test_find_background.py
 
 import argparse
 import json
+import os
 import re
 import struct
 import sys
@@ -243,6 +244,8 @@ def write_png(arr, result, path):
     except ImportError:
         print("  (skipped PNG: Pillow not installed)", file=sys.stderr)
         return
+    if not os.path.splitext(path)[1]:      # default a .png extension if none given
+        path += ".png"
     d = max(1, max(arr.shape[1], arr.shape[2]) // 1400)
     s = arr[:, ::d, ::d].astype(np.float64)
     blk = np.percentile(s, 2)

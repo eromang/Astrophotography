@@ -103,6 +103,23 @@ def test_rgb_color_correction():
     assert cc[0] > cc[1] and cc[2] > cc[1], "corrections should lift dimmer channels"
 
 
+def test_png_defaults_extension():
+    # regression: write_png must append .png when the path has no extension
+    try:
+        from PIL import Image  # noqa: F401
+    except ImportError:
+        print("  (Pillow not installed — skip png-extension test)")
+        return
+    import os
+    import tempfile
+    img = np.full((3, 120, 120), 0.02, np.float32)
+    res = fb.find_background(img, size=40)
+    with tempfile.TemporaryDirectory() as d:
+        base = os.path.join(d, "roi_preview")          # no extension
+        fb.write_png(img, res, base)
+        assert os.path.exists(base + ".png"), "write_png did not default a .png extension"
+
+
 def run():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
