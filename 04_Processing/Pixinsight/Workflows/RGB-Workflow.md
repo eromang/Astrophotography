@@ -248,7 +248,7 @@ Plate-solve the image for SPFC/SPCC to work correctly.
 
 Run the stretch on the **starless** image (stars are stretched separately in Phase 4).
 
-> 🟢 **Stretch LINKED, not unlinked.** You've done SPCC (colour is calibrated), so use a **linked** stretch — one transfer function across R/G/B — to preserve the calibrated colour. An **unlinked** stretch re-balances each channel to its own histogram and **undoes SPCC** (drags the real red Hα toward grey). Applies to all three options below. If a residual cast remains after a linked stretch, fix it with **BackgroundNeutralization** (3.2), not by going unlinked.
+> 🟢 **Stretch LINKED, not unlinked.** You've done SPCC (colour is calibrated), so use a **linked** stretch — one transfer function across R/G/B — to preserve the calibrated colour. An **unlinked** stretch re-balances each channel to its own histogram and **undoes SPCC** (drags the real red Hα toward grey). Applies to all three options below. If a residual cast remains after a linked stretch, fix it with **SCNR** (green) or **BackgroundNeutralization** (red/blue) — see 3.2 — not by going unlinked.
 
 Three options:
 
