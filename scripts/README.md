@@ -254,7 +254,7 @@ python3 scripts/test_star_halos.py   # haloed>clean, clean-low, FWHM recovery, m
 
 ## nxt_advisor.py — NoiseXTerminator settings from noise structure
 
-Measures the **structure** of an image's noise (in a signal-free patch via `find_background`) and suggests **NXT separation-mode** settings. The *Denoise amount* (~0.85) is taste; what it measures is the **colour-vs-intensity ratio** (how hard to push colour), the **noise correlation scale** → **HF/LF Scale**, and the noise level → **iterations**. Reuses `find_background`. Full guide: [[NXT-Advisor]].
+Measures the **structure** of an image's noise (in a signal-free patch via `find_background`) and prints **NoiseXTerminator 2.3.4 / AI3** settings using the exact dialog field names (**Denoise HF/LF Intensity/Color**, **HF/LF Scale (pixels)**, **Iterations**, both separations ON). Measures the **colour-vs-intensity ratio** (how hard to push the Color fields), the **noise correlation scale** → **HF/LF Scale**, and the noise level → **Iterations**. Note: 2.3.4/AI3 has no global "Denoise amount". Reuses `find_background`. Full guide: [[NXT-Advisor]].
 
 ```bash
 python3 scripts/nxt_advisor.py img.xisf            # measured noise + suggested HF/LF int+colour, scale, iterations

@@ -2,21 +2,22 @@
 """
 nxt_advisor.py — suggest NoiseXTerminator separation-mode settings from the noise structure.
 
-NXT's *Denoise amount* (~0.85) is taste — "how smooth do you want it." What IS
-measurable, and what this script reports, is the **structure** of the noise, which
-drives the separation-mode parameters:
+Reports the measurable **structure** of the noise and maps it to the NoiseXTerminator
+2.3.4 / AI3 dialog fields (Denoise HF/LF Intensity/Color, HF/LF Scale (pixels),
+Iterations — both separation modes ON). NOTE: 2.3.4/AI3 has no global "Denoise amount"
+slider; the four HF/LF sliders are the amounts.
 
 - **Colour vs intensity** — NXT (and RC-Astro) advise reducing colour noise more
   than intensity. This measures the actual ratio (σ_colour / σ_intensity) in a
-  signal-free background patch and maps it to HF/LF *colour* amounts.
-- **Noise correlation scale** — sets the **HF/LF Scale** (what counts as "fine"
+  signal-free background patch and maps it to the HF/LF *Color* fields.
+- **Noise correlation scale** — sets **HF/LF Scale (pixels)** (what counts as "fine"
   vs "large" noise). White noise ≈ 1 px; drizzle/debayer noise is correlated and
-  larger, so the scale should follow the data, not a guess.
+  larger, so the scale should follow the data, not a guess (the 5.0 default over-blurs).
 - **Noise level** — whether to use 1 or 2 iterations.
 
 It grabs a dark, signal-free ROI via find_background.py, removes the large-scale
-component (so it measures noise, not nebula), and reports measured values + a
-suggested NXT setup. The base Denoise amount stays YOUR call (~0.85).
+component (so it measures noise, not nebula), and reports measured values + suggested
+NXT settings. Preview *Denoise LF Intensity* on a dust-lane region before committing.
 
 Usage
 -----
@@ -85,7 +86,6 @@ def suggest(m, mono=False):
     ratio = m["color_intensity_ratio"]
     noisy = m["sigma_intensity"] > 5e-4
     s = {
-        "denoise_amount": 0.85,                    # taste — not measured
         "iterations": 2 if noisy else 1,
         "hf_intensity": 0.85 if noisy else 0.80,
         "lf_intensity": 0.55,                      # gentle: preserve dust/filaments
@@ -126,19 +126,21 @@ def main(argv=None):
     print("  noise patch ROI: %s" % r["roi"])
     print("  measured: sigma_int %.2e  sigma_col %.2e  colour/intensity %.2f  corr-scale %.1f px"
           % (m["sigma_intensity"], m["sigma_color"], m["color_intensity_ratio"], m["corr_scale_px"]))
-    print("\n  Suggested NoiseXTerminator (separation modes ON):")
-    print("    Denoise amount      : %.2f   (TASTE — your call; 0.85 typical)" % s["denoise_amount"])
-    print("    Iterations          : %d" % s["iterations"])
-    print("    HF intensity        : %.2f" % s["hf_intensity"])
+    # exact NoiseXTerminator 2.3.4 / AI3 dialog field names + UI order
+    print("\n  NoiseXTerminator settings (2.3.4 / AI3):")
+    print("    Intensity/color separation : ON      Frequency separation : ON")
+    print("    Denoise HF Intensity : %.2f" % s["hf_intensity"])
     if not r["mono"]:
-        print("    HF colour           : %.2f   (colour/intensity ratio %.2f -> %s)"
+        print("    Denoise HF Color     : %.2f   (colour/intensity ratio %.2f -> %s)"
               % (s["hf_color"], m["color_intensity_ratio"],
                  "push colour hard" if s["hf_color"] >= 0.95 else "moderate"))
-    print("    LF intensity        : %.2f   (gentle — preserves dust/filaments)" % s["lf_intensity"])
+    print("    Denoise LF Intensity : %.2f   (gentle — preserves dust/filaments)" % s["lf_intensity"])
     if not r["mono"]:
-        print("    LF colour           : %.2f" % s["lf_color"])
-    print("    HF/LF Scale         : %d px  (from the noise correlation length)" % s["hf_lf_scale_px"])
-    print("\n  Tune the Denoise amount on the real-time preview; the rest is from the measured noise.")
+        print("    Denoise LF Color     : %.2f" % s["lf_color"])
+    print("    HF/LF Scale (pixels) : %.1f   (from the noise correlation length)" % s["hf_lf_scale_px"])
+    print("    Iterations           : %d" % s["iterations"])
+    print("\n  No global 'Denoise amount' in 2.3.4/AI3 — the four HF/LF sliders ARE the amounts.")
+    print("  Preview 'Denoise LF Intensity' on a dust-lane region; the rest is from the measured noise.")
 
 
 if __name__ == "__main__":
