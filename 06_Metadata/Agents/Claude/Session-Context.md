@@ -35,6 +35,10 @@ Astrophotography knowledge base. See `CLAUDE.md` at root for full conventions.
 | Modules | `04_Processing/Pixinsight/References/Modules.md` | Installed PI modules and scripts |
 | Star Console | `04_Processing/Pixinsight/References/Star-Console-Reference.md` | HLP script — auto FWHM→BXT + SXT star removal; SubFrame Star Check |
 
+**Offline processing tools** (run from repo root; full manuals in `scripts/README.md` + the `Checks/` notes):
+- **`/process-object <target>`** — guided reprocess: resolve workflow → copy T7 lights+masters → cull → per-object WBPP-Setup doc → analyse outputs. `06_Metadata/Agents/Claude/commands/processing/`.
+- **`cull.py`** frame culler → [[Frame-Culling]] · **`graxpert.py`** headless GraXpert + QA → [[GraXpert-Auto]] · **`find_background.py`** sky-mode BG ROI → [[Find-Background]] · **`star_halos.py`** / **`nxt_advisor.py`** / **`gradient_check.py`** / **`psf_image.py`**.
+
 ---
 
 ## Calibration
@@ -51,6 +55,7 @@ Astrophotography knowledge base. See `CLAUDE.md` at root for full conventions.
 | Item | File | Status |
 |---|---|---|
 | Reprocessing Plan | `04_Processing/Reprocessing-Plan.md` | 5 priority targets |
+| **NGC 7000 reprocess** | `Desktop/Astro/NGC7000/` (scratch) | **Linear phase done & verified 2026-07-05.** Ran via `/process-object`: deduped 173 unique L-Pro lights (−10 °C nights only; SFS archive had 494 dup files), culled → **143**, matched 4 masters. WBPP drizzle 2× (143/143 every stage; all 4 masters plate-solved). Then **GraXpert 0.9** (imprint −0.14, clean) → **BXT Correct-Only** (corner ecc 0.71→**0.26**, field-curvature not tilt) → **ImageSolver re-solve** (GraXpert strips WCS; 1.88 µm) → **SPCC** (9076 stars, neutral true-sky ROI) → **BXT Sharpen** 2.82 (FWHM 2.6 px) → **SXT** subtraction (clean, 0% neg) → **NXT** (colour −95%, structure kept). Phase 3: **Bill's Stretch Linked** (0.15/Clip 3.0/Curve 1.0) → **SCNR green 0.3** (1.0 browned it). Now: local contrast/curves + Phase 4 stars. Drove the tool/workflow updates below |
 | NGC 5746 reprocess | Priority 1 | Mid-process: stretched, BN applied, needs NXT final + curves + star reintegration |
 | Mel 111 first light | `05_Sessions/2026/Processing/2026-06-01-Processing.md` | **✅ Production master done 2026-06-01** — re-stacked with the genuine L-Pro flat, drizzle 2×, **4/4 astrometric solved offline**; full OpenCluster-Workflow as-executed. FWHM 4.36→**1.85 px**, ecc 0.37→**0.26**, **γ Com halo resolved** (was an uncorrected L-Pro filter reflection). New export is the vault result image. Residual field eccentricity (sensor tilt) still worth chasing at capture |
 | Calibration library reorg | `04_Processing/Calibration/Master-Library.md` | **Done 2026-05-31** — T7 `Templates/` reorganized by filter-independence (Bias/Dark/DarkFlat by type, Flat by filter); 17 masters + 881 raws verified; dup + mislabeled-L-Pro masters removed; 0 ms bias & two FQuad flats clarified |
@@ -79,8 +84,12 @@ External SSD: `/Volumes/T7/Astrophotography/`
 1. **ImageSolver:** Never force values — fails on rotated images. Use sensitivity 0.30, exhaustive matching.
 2. **MGC broadband:** MARS **DR1** had no R/G/B data for several fields — GraXpert was the broadband fallback. ⚠️ **Re-evaluate on MARS DR2** (installed 2026-06-23, doubles coverage → may now cover broadband fields). Decide per-field by running MGC; verify with `scripts/gradient_check.py`.
 3. **SPCC + DBE conflict:** Disable SPCC Background Neutralization when DBE was used for gradient removal.
-4. **NXT v3:** No Detail parameter (removed from v2). Only Denoise + Iterations.
+4. **NXT 2.3.4 / AI3:** no global "Denoise amount" — the four **Denoise HF/LF Intensity/Color** sliders + **HF/LF Scale (pixels)** + Iterations (both separations ON) are the controls. `nxt_advisor.py` measures them; colour is usually pushed harder than intensity on OSC/drizzle. See [[NXT-Advisor]].
 5. **Drizzle 2x:** Pixel size halves to 1.88 µm. ImageSolver and WBPP may need manual plate solving on drizzled output.
+6. **GraXpert strips the astrometric solution** — its exported XISF drops the `WCS`/`Astrometric` properties (only RA/Dec/scale hints survive). **Re-run ImageSolver before SPCC/SPFC/MGC** (drizzle-2× re-solve pixel size = **1.88 µm**). MGC (Option B) preserves the solution; GraXpert does not. `graxpert.py` automates GraXpert headless + `gradient_check` QA.
+7. **Green cast after a linked stretch → SCNR**, not BN — Average Neutral · Green · **Amount 0.3–0.5 (NOT 1.0**, which desaturates red Hα to muddy brown). Green isn't a real astro colour and SCNR needs no ROI. (RGB 3.2 / QuadBand 4.3.)
+8. **Stretch LINKED after SPCC** to preserve the calibrated colour; **unlinked** re-balances each channel and undoes SPCC. Bill's Stretch **(Linked) V6** is the colour-preserving option (Stretch↓ for denoised, Clip↑ to protect faint wings).
+9. **`find_background` sky mode** (default) targets *true sky* and rejects **dark nebula, stars, and colour (chroma)** — shrink `--size` until it reports `stars_in_roi 0`; `--darkest` for the legacy lowest-point behaviour.
 
 ---
 
