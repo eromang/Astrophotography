@@ -75,6 +75,22 @@ Apply LHE **twice** — once for large structures, once for small structures.
 
 ---
 
+## Verifying in the preview
+
+Judge LHE **by eye on real-time previews** — the metric is "did structure pop without the image looking processed."
+
+1. **Open two previews:** one on a **structure-rich** area (dust lanes, the bright wall/rim) and one on a **faint / background** area. LHE can look great on one and wreck the other — check both.
+2. **Enable Real-Time Preview** and **toggle it on/off (A/B)** to compare against the original.
+3. **Good** ✅ — local contrast lifts: dust lanes deepen, filaments gain definition, the wall gets 3-D — and it still looks **natural** (you can't obviously tell LHE was applied).
+4. **Back off if you see** ❌:
+   - **Dark halos / rings** around bright edges (e.g. the Cygnus Wall rim) → Contrast Limit or Amount too high.
+   - **Blotchy / mottled / noisier background** → mask the dark regions, or lower Amount (this is the #1 failure).
+   - **HDR / "crunchy" over-cooked** look → Amount too high — dial it down.
+   - **Desaturation** in the boosted areas → normal; fix with a saturation curve afterwards (see Post-LHE).
+5. **Rule:** if you can *obviously see* that LHE was applied, it's too strong. When in doubt, **less Amount**. Confirm the faint wings gained *structure*, not *noise*.
+
+---
+
 ## Masking
 
 **Always consider masking the background** to prevent LHE from making it blotchy.
