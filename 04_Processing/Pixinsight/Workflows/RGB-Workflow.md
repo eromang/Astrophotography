@@ -246,7 +246,11 @@ Plate-solve the image for SPFC/SPCC to work correctly.
 
 > **HDR targets** (bright galaxy nuclei, M31 core): Use [[HDR-Workflow]] instead.
 
-Run the stretch on the **starless** image (stars are stretched separately in Phase 4). Two options:
+Run the stretch on the **starless** image (stars are stretched separately in Phase 4).
+
+> 🟢 **Stretch LINKED, not unlinked.** You've done SPCC (colour is calibrated), so use a **linked** stretch — one transfer function across R/G/B — to preserve the calibrated colour. An **unlinked** stretch re-balances each channel to its own histogram and **undoes SPCC** (drags the real red Hα toward grey). Applies to all three options below. If a residual cast remains after a linked stretch, fix it with **BackgroundNeutralization** (3.2), not by going unlinked.
+
+Three options:
 
 **Option A: Multiscale Adaptive Stretch** (modern, recommended)
 - The PI 2026 method — stretches faint and bright structures at independent scales, so nebula detail lifts without crushing the core. See [[Multiscale Adaptive Stretch – Das bietet die neue Stretch-Methode mit PixInsight 2026]].
@@ -256,6 +260,19 @@ Run the stretch on the **starless** image (stars are stretched separately in Pha
 **Option B: Statistical Astro Stretching** script
 - Boost: 0.15
 - Refer to script manual for parameter guidance
+
+**Option C: Bill's Stretch (Linked) V6** — Bill Blanshan PixelMath (`Bills_Stretch_Linked_V6`)
+
+A single-expression PixelMath MTF stretch computed from the **combined** channel median/MAD (`m`, `d` averaged across R/G/B) → one transfer function applied to all channels, so it is **colour-preserving**. Use the **Linked** variant (not Unlinked) after SPCC — see the callout above. Three parameters:
+
+| Param | Default | Meaning | Tuning |
+|---|---|---|---|
+| **Stretch** | 0.20 | target background level (higher = brighter bg) | **reduce for denoised images** (the script says so); start ~**0.15** (0.12–0.18) |
+| **Clip** | 2.8 | shadow black-point, in MAD-σ | **raise to protect faint shadows/wings** — e.g. **3.0** on frame-filling nebulae with faint outer Hα |
+| **Curve** | 1.00 | 1 = normal; >1 = arcsinh-style (tames highlights) | bump to **1.03–1.05** only if a bright rim/core (e.g. the Cygnus Wall) blows out |
+
+- Apply **once** on the linear starless — don't iterate on its own output (compounds unpredictably). Adjust Stretch and re-run from the pre-stretch image if needed.
+- Worked example — NGC 7000 (2026-07-05, denoised starless): **Stretch 0.15 · Clip 3.0 · Curve 1.00**.
 
 ### 3.2 Background Neutralization
 
