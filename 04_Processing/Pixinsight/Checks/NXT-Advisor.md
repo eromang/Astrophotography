@@ -39,7 +39,26 @@ python3 scripts/nxt_advisor.py <image.xisf> [--size 200] [--json]
 
 - **HF/LF amounts** — paste into NXT with both separation modes ON. Colour ≥ intensity always; LF intensity gentle to preserve dust/filaments.
 - **HF/LF Scale** — set this on the NXT slider (the manual says tune per-image; this gives the measured starting value).
-- **Denoise amount** — *your* call on the preview; the tool reports 0.85 as a placeholder.
+- **Denoise amount** — ⚠️ there is **no such field** in NXT 2.3.4 / AI3 — the four HF/LF sliders *are* the amounts. Ignore the advisor's "Denoise amount" line (see mapping below).
+
+## NoiseXTerminator UI fields (2.3.4 / AI v3)
+
+The advisor prints short labels; map them to the **exact dialog field names** (confirmed against the UI 2026-07-05):
+
+| Advisor output | NXT dialog field | Notes |
+|---|---|---|
+| separation modes ON | **Intensity/color separation** ✓ **+ Frequency separation** ✓ | both checkboxes on |
+| HF intensity | **Denoise HF Intensity** | |
+| HF colour | **Denoise HF Color** | |
+| LF intensity | **Denoise LF Intensity** | |
+| LF colour | **Denoise LF Color** | |
+| HF/LF Scale | **HF/LF Scale (pixels)** | |
+| Iterations | **Iterations** | |
+| ~~Denoise amount~~ | **— (no such field)** | 2.3.4/AI3 has **no** global amount slider — the four HF/LF sliders ARE the amounts |
+
+**UI defaults** (for reference): HF Intensity 0.95 · HF Color 0.80 · LF Intensity 0.95 · LF Color 1.00 · Scale 5.0 · Iterations 1. The defaults have **Intensity > Color**; the advisor usually *flips* that (Color ≥ Intensity) because OSC/drizzle **colour** noise dominates — and lowers **Scale** (5.0 → the measured ~2 px) and **LF Intensity** (to protect dust/filaments).
+
+> Example — NGC 7000 starless (2026-07-05): measured colour/intensity 1.51, corr-scale 1 px → **Denoise HF Intensity 0.80 · HF Color 0.95 · LF Intensity 0.55 · LF Color 1.00 · HF/LF Scale (pixels) 2.0 · Iterations 1**, both separations ON.
 
 > ⚠️ This measures **linear** noise (low in absolute terms even when it looks grainy after a hard stretch). For a **linear** NXT pass it correctly recommends a *moderate* setup — don't over-denoise linear data. The heavy *post-stretch* grain is cleaned by the **final** NXT pass; re-run the advisor on the stretched image for that pass.
 
