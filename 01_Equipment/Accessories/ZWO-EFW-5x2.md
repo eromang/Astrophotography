@@ -103,6 +103,12 @@ From the EFW Quick Guide:
 
 > Positions 1 and 3 chosen for carousel balance with only 2 filters installed. Three slots remain for future filters (e.g., Optolong L-eXtreme, Antlia ALP-T, or dedicated OIII/Ha).
 
+> [!tip] Aspiration — true SHO from OSC (two-filter path)
+> The single [[Antlia-FQuad]] **cannot** produce a real Hubble palette: Ha (656nm) and SII (672nm) both land in the red channel only 16nm apart and can't be separated (see [[Antlia-FQuad]] — *"SHO palette: Not possible"*). Loading a **second, SII-isolating dual-band** (e.g. Optolong L-Synergy = SII + OIII) alongside an L-Extreme-type Ha + OIII dual lets you extract a clean Ha from one stack and a clean SII from the other, then build a true SHO via `ChannelCombination`. **The EFW is the enabler** — it turns this into a per-target filter swap instead of manual re-threading, filling one of the free slots above.
+> - **Workflow reference:** The Space Koala clipping *[True SHO from OSC dual-band](https://www.youtube.com/watch?v=t_hU3cHkKHI)* (transcript at vault root) — WBPP per filter → channel extraction → OIII integration → SHO combine → BN/CC → GHS → stars via SPCC NB-mode.
+> - **Cost to weigh:** two full narrowband nights per target (≈2× integration) and separate flats per filter — a real planning load at Bortle 4 with the 180° balcony window.
+> - Today's ceiling with the Quad Band alone remains **HOO** — see [[QuadBand-OSC-Workflow]].
+
 ---
 
 ## Optical Train Integration

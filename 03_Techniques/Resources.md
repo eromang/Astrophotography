@@ -32,7 +32,7 @@ Curated index of external astrophotography resources — YouTube channels, websi
 | [Nebula Photos](https://www.youtube.com/@NebulaPhotos) | 🟢 | osc, siril, capture, targets, beginner | Débutant OSC/DSLR, **SIRIL**, petit matériel widefield (Nico Carver). |
 | [Deep Space Astro](https://www.youtube.com/@DeepSpaceAstro) | 🟢 | siril, processing, gear | Tutos **SIRIL** + reviews — fort recouvrement logiciel. |
 | [Seti Astro](https://www.youtube.com/@setiv2) | 🟢 | pixinsight, osc, scripts, processing | PixInsight + outils OSC/dual-band (Seti Astro Suite). |
-| [The Space Koala](https://www.youtube.com/@the_space_koala) | 🟢 | osc, pixinsight, capture, processing | OSC (2600MC DUO), petit réfracteur, dual-band, PixInsight. |
+| [The Space Koala](https://www.youtube.com/@the_space_koala) | 🟢 | osc, pixinsight, capture, processing, sho, narrowband | OSC (2600MC DUO), petit réfracteur, dual-band, PixInsight. Clipping *[True SHO from OSC dual-band (L-Extreme + L-Synergy)](https://www.youtube.com/watch?v=t_hU3cHkKHI)* (transcript à la racine du vault, 2026-07-05) : vraie palette Hubble depuis deux filtres dual-band. **Non réalisable avec le seul [[Antlia-FQuad]]** — Ha (656nm) et SII (672nm) tombent tous deux dans le rouge, inséparables. Piste matérielle : [[ZWO-EFW-5x2]] (SHO deux filtres). |
 | [Galactic Hunter](https://www.youtube.com/@GalacticHunter) | 🟢 | osc, targets, pixinsight, beginner | OSC petits réfracteurs, cours PixInsight, débutant. |
 | [JT Astro](https://www.youtube.com/@JTAstro) | 🟢 | osc, asiair, pixinsight, capture | ASIAIR + PixInsight + données OSC (Joey Troy). |
 | [View Into Space](https://www.youtube.com/@viewintospace) | 🟢 | osc, capture, gear, beginner | Débutant OSC + reviews ; fort recouvrement matériel (suisse). |
