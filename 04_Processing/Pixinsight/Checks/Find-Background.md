@@ -9,9 +9,11 @@ tags:
 
 # Find Background
 
-`scripts/find_background.py` — locate the **darkest, flattest region** of a linear image and report the ROI coordinates to type into a PixInsight process. A fast, offline numpy reimplementation of the SetiAstro **FindBackground.js** script (Gerrit Erdt & Franklin Marek, 2024).
+`scripts/find_background.py` — locate a clean **background reference region** of a linear image and report the ROI coordinates to type into a PixInsight process. A fast, offline numpy tool (integral-image search) originally ported from SetiAstro **FindBackground.js** (Gerrit Erdt & Franklin Marek, 2024), now with a smarter default objective.
 
 Run it on the saved `.xisf`/`.fit`; it prints the ROI `X / Y / Width / Height` to paste into the process that needs a background region.
+
+> **Default `sky` mode targets *representative sky* and rejects contamination.** A naive "darkest window" finder lands on **dark nebulosity** (below true sky) — the worst possible SPCC/DBE reference, since it makes the tool treat the dark-nebula level as zero and over-subtract everywhere. `sky` mode instead penalises windows darker *or* brighter than the sky level, and **rejects windows containing stars** (fast star-pixel-count map; hard-prefers star-free windows, falls back to least-contaminated in dense fields). Reports `stars_in_roi` and `sky_target`. Use `--darkest` for the legacy behaviour (e.g. sampling a raw uncorrected gradient). In a dense star field, shrink `--size` until `stars_in_roi` hits 0.
 
 ---
 

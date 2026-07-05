@@ -62,20 +62,47 @@ def test_prefers_flat_over_noisy():
 
 
 def test_darkest_corner_under_gradient():
-    # linear gradient bright->dark left to right; darkest is the right edge
+    # linear gradient bright->dark left to right; darkest is the right edge.
+    # legacy 'darkest' mode targets the lowest point (e.g. an uncorrected gradient).
     grad = np.linspace(0.5, 0.02, 300, dtype=np.float32)
     img = np.tile(grad, (300, 1))[None, :, :]
-    res = fb.find_background(img, size=40)
+    res = fb.find_background(img, size=40, mode="darkest")
     assert res["x"] > 150, "ROI not in the dark (right) half (x=%d)" % res["x"]
+
+
+def test_avoids_dark_nebula():
+    # uniform sky with a DARK patch (dark nebula). Default 'sky' mode must AVOID it
+    # (it is below sky) — the legacy 'darkest' mode would wrongly land on it.
+    rng = np.random.default_rng(3)
+    img = np.full((1, 300, 300), 0.10, np.float32) + rng.normal(0, 0.003, (1, 300, 300)).astype(np.float32)
+    img[0, 20:100, 20:100] = 0.03            # dark nebula, well below sky
+    res = fb.find_background(img, size=40)   # sky mode (default)
+    assert not _in_rect(res, 20, 20, 80, 80), "sky mode sat on the dark nebula"
+    assert abs(res["mean"] - 0.10) < 0.02, "ROI below sky level (mean %.3f)" % res["mean"]
+    res_dark = fb.find_background(img, size=40, mode="darkest")
+    assert _in_rect(res_dark, 20, 20, 80, 80), "darkest mode should find the dark patch"
+
+
+def test_avoids_stars_when_clean_exists():
+    # left half is a dense star grid, right half is clean sky -> pick the right half,
+    # and the chosen ROI must contain zero star pixels.
+    rng = np.random.default_rng(4)
+    img = np.full((1, 200, 400), 0.05, np.float32) + rng.normal(0, 0.003, (1, 200, 400)).astype(np.float32)
+    for y in range(6, 200, 12):               # dense grid so no 40px window dodges them
+        for x in range(6, 200, 12):
+            img[0, y - 1:y + 2, x - 1:x + 2] = 0.9
+    res = fb.find_background(img, size=40)    # sky mode
+    assert res["stars_in_roi"] == 0, "ROI contains star pixels (%d)" % res["stars_in_roi"]
+    assert res["x"] + res["size"] // 2 > 200, "ROI chose the star-littered half (x=%d)" % res["x"]
 
 
 def test_exclude_region():
     # darkest spot is top-left; exclude it -> must move elsewhere
     img = np.full((1, 300, 300), 0.1, np.float32)
     img[0, 0:60, 0:60] = 0.01  # darkest patch top-left
-    res_free = fb.find_background(img, size=40)
+    res_free = fb.find_background(img, size=40, mode="darkest")
     assert _in_rect(res_free, 0, 0, 60, 60), "did not find the obvious dark patch"
-    res_excl = fb.find_background(img, size=40, exclude=[(0, 0, 80, 80)])
+    res_excl = fb.find_background(img, size=40, exclude=[(0, 0, 80, 80)], mode="darkest")
     assert not _in_rect(res_excl, 0, 0, 60, 60), "exclusion was ignored"
 
 

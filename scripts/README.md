@@ -185,7 +185,9 @@ Pure decision logic is tested without GraXpert; a smoke test confirms discovery 
 
 ## find_background.py — find the optimal background ROI (fast)
 
-A numpy / integral-image reimplementation of the SetiAstro **FindBackground.js** PixInsight script. Finds the **darkest, flattest `size`×`size` window** — the background region to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[Find-Background]].
+A numpy / integral-image tool that finds the best `size`×`size` background window — to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[Find-Background]].
+
+**Default `sky` mode targets the *representative sky* and rejects contamination** (this is what SPCC/DBE want): it penalises windows **darker than sky** (dark nebulae — the failure that makes a "darkest window" finder pick exactly the wrong patch) and **brighter than sky** (nebulosity), and it **rejects windows containing stars** via a fast star-pixel-count map (hard-prefers fully star-free windows; in dense fields it falls back to picking the least-contaminated one). `--darkest` restores the legacy SetiAstro FindBackground.js behaviour (darkest+flattest) for when you genuinely want the lowest point (e.g. a raw uncorrected gradient).
 
 **Faster than the JS:** FindBackground.js samples pixels one-by-one in PixInsight's JS engine (O(N·window²)) then *approximates* with gradient descent. This computes per-window mean+stddev for **every** position in one O(N) pass via **integral images**, then takes the **exact** global minimum — **~2 s on a 96 MP drizzled master vs minutes**.
 
@@ -197,14 +199,15 @@ python3 scripts/find_background.py img.xisf --exclude 5000,3000,2000,2000 --png 
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--size N` | 50 | ROI side length (px) |
+| `--size N` | 50 | ROI side length (px). Smaller = easier to find a star-free box in dense fields |
+| `--darkest` | off | legacy darkest+flattest (may land on dark nebula); default targets sky + rejects stars |
 | `--exclude X,Y,W,H` | — | exclude a rectangle (repeatable) — e.g. the nebula core |
 | `--scale N` | 1 (exact) | downsample before searching; coords still reported full-res. Use 2–4 to cut memory on huge masters |
 | `--top N` | 1 | also print N best non-overlapping candidates |
-| `--png PATH` | — | stretched preview with the ROI box drawn (verify it's not on nebula) |
-| `--json` | — | machine-readable output |
+| `--png PATH` | — | stretched preview with the ROI box drawn (`.png` auto-appended if omitted) |
+| `--json` | — | machine-readable output (includes `sky_target`, `stars_in_roi`) |
 
-Scoring is faithful to FindBackground's default (average + standard deviation, image-normalised), with one fix: brightness is a consistent per-pixel channel mean throughout (the JS mixes a channel-sum into the stddev term).
+Real run — NGC 7000 (dense Cygnus field): the legacy darkest mode landed a 256 px box on a +110σ star; `sky` mode at 128 px returns a star-free box **at** the sky level (`stars_in_roi 0`, mean = sky, std 0.00008). In dense fields, drop `--size` until `stars_in_roi` reaches 0.
 
 ### Tests
 

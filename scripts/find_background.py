@@ -64,6 +64,11 @@ SDEV_CAP = 1.0 / 3.0          # filterStandardDeviationCap in FindBackground.js
 TILE = 500                    # normalization tile size (JS setupFilterNormalization)
 TARGET_MEDIAN = 0.5           # JS targetMedian
 
+# 'sky' mode (default): target the representative sky level, reject stars + dark nebula
+FLAT_W = 1.0                  # weight of the flatness (std) term
+STAR_PENALTY = 400.0          # penalty per unit star-pixel fraction (dense-field fallback)
+STAR_K = 5.0                  # star mask = pixels brighter than sky + STAR_K * sigma
+
 
 # ---------------------------------------------------------------------------
 # Image reading (XISF attached blocks; FITS via astropy if available)
@@ -176,17 +181,76 @@ def score_map(mean, std, sdev_norm):
 
 
 # ---------------------------------------------------------------------------
+# Robust helpers (sky level + star rejection)
+# ---------------------------------------------------------------------------
+def _mad_sigma(v):
+    """Sigma-clipped median + robust sigma (MAD) — the representative sky level."""
+    v = np.asarray(v, np.float64).ravel()
+    v = v[np.isfinite(v)]
+    med = np.median(v)
+    for _ in range(3):
+        mad = np.median(np.abs(v - med)) * 1.4826
+        keep = np.abs(v - med) < 3 * mad
+        if keep.sum() < v.size // 2:
+            break
+        v = v[keep]
+        med = np.median(v)
+    mad = np.median(np.abs(v - med)) * 1.4826
+    return float(med), float(max(mad, 1e-12))
+
+
+def _star_mask(B, sky, sigma, k=STAR_K):
+    """Boolean mask of bright-outlier (star) pixels, dilated 3x3 to catch halos."""
+    m = B > sky + k * sigma
+    d = m.copy()                                     # cheap numpy dilation (no scipy)
+    d[:-1, :] |= m[1:, :]; d[1:, :] |= m[:-1, :]
+    d[:, :-1] |= m[:, 1:]; d[:, 1:] |= m[:, :-1]
+    return d
+
+
+def box_count(mask, size):
+    """Per-window count of True pixels via a summed-area table (same O(H*W) trick)."""
+    H, W = mask.shape
+    I = np.zeros((H + 1, W + 1), np.float64)
+    np.cumsum(np.cumsum(mask.astype(np.float64), axis=0), axis=1, out=I[1:, 1:])
+    return I[size:, size:] + I[:-size, :-size] - I[size:, :-size] - I[:-size, size:]
+
+
+# ---------------------------------------------------------------------------
 # Search
 # ---------------------------------------------------------------------------
-def find_background(arr, size=50, exclude=None, scale=1):
-    """Return dict with best ROI (full-res coords) + stats. arr is (C,H,W) [0,1]."""
+def find_background(arr, size=50, exclude=None, scale=1, mode="sky"):
+    """Return dict with best ROI (full-res coords) + stats. arr is (C,H,W) [0,1].
+
+    mode="sky" (default): target the **representative sky** level — penalise windows
+      darker than sky (dark nebulae) or brighter (nebulosity), and reject windows that
+      contain stars. This is what SPCC / DBE / BN want: a flat patch of *true* sky.
+    mode="darkest": the legacy FindBackground.js behaviour (darkest + flattest). Use
+      only when you specifically want the lowest point (e.g. a raw uncorrected gradient).
+    """
     B_full = arr.mean(axis=0)                       # per-pixel channel-mean brightness
     B = B_full[::scale, ::scale] if scale > 1 else B_full
     ssize = max(1, size // scale)
-
-    sdev_norm = normalization(B, ssize)
     mean, std = box_mean_std(B, ssize)
-    scores = score_map(mean, std, sdev_norm)
+
+    if mode == "darkest":
+        sdev_norm = normalization(B, ssize)
+        scores = score_map(mean, std, sdev_norm)
+        sky_target = None
+        star_cnt = np.zeros_like(mean)
+    else:
+        sky, sigma = _mad_sigma(B)                  # true sky level (clips stars & dark nebula)
+        star_cnt = box_count(_star_mask(B, sky, sigma), ssize)
+        fin = np.isfinite(mean)
+        close_scale = max(_mad_sigma(mean[fin])[1], sigma, 1e-9)
+        std_scale = max(float(np.median(std[fin])), 1e-12)
+        base = np.abs(mean - sky) / close_scale + FLAT_W * std / std_scale
+        star_free = star_cnt == 0
+        if star_free.any():                         # hard-prefer star-free windows if any exist
+            scores = np.where(star_free, base, np.inf)
+        else:                                       # dense field: fall back to weighting
+            scores = base + STAR_PENALTY * star_cnt / float(ssize * ssize)
+        sky_target = float(sky)
 
     # Exclude windows whose top-left falls in any excluded rect (FindBackground rule)
     if exclude:
@@ -206,9 +270,12 @@ def find_background(arr, size=50, exclude=None, scale=1):
     max_b = max(bright)
     return {
         "x": X, "y": Y, "size": size,
+        "mode": mode,
         "score": float(scores[by, bx]),
         "mean": float(mean[by, bx]),
         "std": float(std[by, bx]),
+        "sky_target": sky_target,
+        "stars_in_roi": int(round(float(star_cnt[by, bx]))),
         "channel_brightness": bright,
         "color_correction": [max_b - b for b in bright],
         "_scores": scores, "_scale": scale,
@@ -269,6 +336,9 @@ def main():
     ap.add_argument("--exclude", action="append", default=[], help="X,Y,W,H (repeatable)")
     ap.add_argument("--scale", type=int, default=1)
     ap.add_argument("--top", type=int, default=1)
+    ap.add_argument("--darkest", action="store_true",
+                    help="legacy: pick the darkest+flattest window (may land on dark nebula). "
+                         "Default targets representative sky and rejects stars.")
     ap.add_argument("--png")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -285,7 +355,8 @@ def main():
     arr = read_image(args.image)
     t_read = time.time() - t0
     t0 = time.time()
-    res = find_background(arr, size=args.size, exclude=exclude, scale=args.scale)
+    res = find_background(arr, size=args.size, exclude=exclude, scale=args.scale,
+                          mode="darkest" if args.darkest else "sky")
     t_search = time.time() - t0
 
     if args.json:
@@ -303,6 +374,11 @@ def main():
         print("\n  ROI to enter in PixInsight (SPCC / MAS / BN / DBE):")
         print("    Left (X): %d   Top (Y): %d   Width: %d   Height: %d"
               % (res["x"], res["y"], res["size"], res["size"]))
+        if res["mode"] == "sky":
+            print("    (mode: representative sky — %d star-pixels in ROI; sky level %.6f)"
+                  % (res["stars_in_roi"], res["sky_target"]))
+        else:
+            print("    (mode: darkest — legacy; may sit on dark nebulosity)")
         print("\n  Background brightness:  mean %.6f  stddev %.6f  score %.5f"
               % (res["mean"], res["std"], res["score"]))
         labels = ["R", "G", "B"] if ch == 3 else ["[%d]" % i for i in range(ch)]
