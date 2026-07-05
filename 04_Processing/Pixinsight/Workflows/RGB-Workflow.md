@@ -147,6 +147,7 @@ Plate-solve the image for SPFC/SPCC to work correctly.
 - AI mode — no manual tuning required
 - Works on any field regardless of MARS coverage
 - Apply after SPFC (flux calibration is still beneficial for SPCC later)
+- 🔴 **GraXpert strips the astrometric solution.** Its exported XISF drops the `WCS`/`Astrometric`/`LinearTransformation` properties (the acquisition RA/Dec/scale *hints* survive, but the plate **solution** does not). So **re-run ImageSolver (step 2.2) on the GraXpert output before SPCC** (2.6) — SPCC/SPFC/MGC all need a valid solution. This does **not** happen with Option B (MGC preserves the solution). Automatable headless: `scripts/graxpert.py` ([[GraXpert-Auto]]) — same caveat, re-solve after.
 
 **Option B: SPFC + MGC** (when MARS has coverage)
 
@@ -182,13 +183,13 @@ Plate-solve the image for SPFC/SPCC to work correctly.
 
 ### 2.5 Background Reference
 
-**FindBackground** script
-- Exclude dark nebulosity if necessary
-- Sets the background ROI used by SPCC (next step)
+**FindBackground** — sets the background ROI used by SPCC (next step)
+- Offline: `python3 scripts/find_background.py <master.xisf> --size 128` ([[Find-Background]]) — its default `sky` mode already **targets true sky and rejects dark nebulosity + stars**; shrink `--size` until it reports `stars_in_roi 0`. Or the PixInsight FindBackground script.
 
 ### 2.6 Color Calibration
 
 **SPCC** (SpectrophotometricColorCalibration) — run on **star-full** data, after Correct-Only and before the Sharpen pass.
+- 🔴 **Prerequisite: a valid astrometric solution.** If GraXpert was used in 2.3, **re-run ImageSolver first** — GraXpert stripped the solution. SPCC fails / mis-calibrates without it.
 - Filters: **Optolong L-Pro** (R, G, B individually)
 - QE Curve: **Sony IMX411/455/461/533/571**
 - White reference: **G2V Star** (unless galaxy is the target)

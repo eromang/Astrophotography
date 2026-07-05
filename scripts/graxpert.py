@@ -14,6 +14,10 @@ automated.
 The QA verdict + sweep selection are pure functions (verdict/pick_best) so they are
 unit-tested without needing GraXpert or PixInsight installed.
 
+NOTE: GraXpert strips the astrometric solution from its output (WCS/Astrometric XISF
+properties are dropped; only RA/Dec/scale hints survive). Re-run ImageSolver on the
+result before SPCC/SPFC/MGC. For a drizzle-2x master, ImageSolver pixel size = 1.88 um.
+
 Companion doc: 04_Processing/Pixinsight/Checks/GraXpert-Auto.md  ·  Tests: scripts/test_graxpert.py
 """
 from __future__ import annotations

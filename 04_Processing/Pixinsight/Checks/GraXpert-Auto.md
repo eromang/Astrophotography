@@ -46,6 +46,7 @@ Flags: `--smoothing` (0–1, default 0.9) · `--sweep a,b,c` · `--correction Su
 - **`negatives > 0` or a growing `dark-tile deficit`** = over-subtraction hole → too aggressive.
 - **`--sweep` when unsure:** let it compare and pick. If every value fails the gate, GraXpert is the wrong tool for that field (try MGC, or skip — the background may already be flat).
 - ⚠️ Feed it the **linear** master (post-integration, pre-stretch), never a stretched export.
+- 🔴 **GraXpert strips the astrometric solution.** Its output XISF drops the `WCS`/`Astrometric` properties (RA/Dec/scale *hints* survive; the plate **solution** does not). **Re-run ImageSolver on the result before SPCC/SPFC/MGC** — see [[RGB-Workflow#2.3 Gradient Removal]] / [[QuadBand-OSC-Workflow#2.2 Gradient Removal]]. For a drizzle-2× master, ImageSolver pixel size = **1.88 µm** (not 3.76).
 
 ## Worked example — NGC 7000 (24 h L-Pro, drizzle 2×)
 

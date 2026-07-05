@@ -151,6 +151,7 @@ Plate-solve the image for SPFC/SPCC to work correctly. Required if using **Optio
 - AI mode handles narrowband gradients well
 - No manual tuning required
 - If using DBE as fallback: place sample points carefully avoiding nebula regions
+- 🔴 **GraXpert strips the astrometric solution** (its exported XISF drops the `WCS`/`Astrometric` properties — only the RA/Dec/scale *hints* survive). **Re-run ImageSolver (step 2.0) on the GraXpert output before SPCC** (2.4). Option B (MGC) preserves the solution; GraXpert does not. Headless: `scripts/graxpert.py` ([[GraXpert-Auto]]) — same caveat.
 
 **Option B: SPFC + MGC** (more control, image-dependent)
 
@@ -197,8 +198,8 @@ Plate-solve the image for SPFC/SPCC to work correctly. Required if using **Optio
 - QE Curve: **Sony IMX411/455/461/533/571**
 - White reference: **G2V Star** · Bandwidth **3 nm** all filters
 - Clustered sources: enabled · PSF growth 1.25 · Target sources 8000
-- Neutralize background: enabled (ROI on empty dark sky)
-- Catalog: **Gaia DR3/SP** · image must be **plate-solved** (2.0)
+- Neutralize background: enabled (ROI on empty dark sky — `find_background.py --size 128`, sky mode auto-avoids dark nebula + stars; [[Find-Background]])
+- Catalog: **Gaia DR3/SP** · image must be **plate-solved** (2.0). 🔴 **If GraXpert was used in 2.2, re-run ImageSolver first** — GraXpert stripped the solution.
 
 > Combined filter curves (sensor QE × filter transmission per Bayer channel), not narrowband mode — the Bayer matrix mixes the narrowband signals across channels, so combined curves model the real OSC response.
 > **If you only realise stars are gone *after* removal** (starless HOO already built): SPCC is no longer possible — **balance manually** instead (BackgroundNeutralization + CurvesTransformation in the colour phase). Acceptable for an artificial HOO palette; just not as repeatable.
