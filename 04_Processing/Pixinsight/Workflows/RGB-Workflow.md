@@ -274,10 +274,13 @@ A single-expression PixelMath MTF stretch computed from the **combined** channel
 - Apply **once** on the linear starless — don't iterate on its own output (compounds unpredictably). Adjust Stretch and re-run from the pre-stretch image if needed.
 - Worked example — NGC 7000 (2026-07-05, denoised starless): **Stretch 0.15 · Clip 3.0 · Curve 1.00**.
 
-### 3.2 Background Neutralization
+### 3.2 Background Neutralization / Green Removal
 
-**BN** (BackgroundNeutralization)
-- Select dark background region of interest if available
+**Green cast → SCNR, not BN.** After a linked stretch a frame-filling nebula often shows a faint **green** background. Green is not a real astronomical colour (even OIII reads teal/cyan), so remove it with **SCNR** — it works globally with **no reference ROI**, which is exactly why it beats BN on nebula-filling frames where there's no clean neutral sky to anchor BN on.
+- **SCNR · Average Neutral · Green · Amount 0.3–0.5** — ⚠️ **not 1.0**. Full strength **desaturates a red Hα nebula to muddy brown** (NGC 7000 2026-07-05: amount 1.0 dropped the bright nebula R/G 1.35 → 1.18 = brown; **0.3 kept it at 1.30** with a neutral background). Preview and confirm the bright nebula keeps its R/G; SCNR leaves saturated reds alone (their green is already below (R+B)/2) and only trims the low-signal background green.
+
+**BN** (BackgroundNeutralization) — for **red/blue** casts, or when you have a genuinely clean neutral-sky ROI.
+- Needs a dark, star-free, **nebula-free** reference. On frame-filling fields pick the **chroma-neutral true-sky** patch (`python3 scripts/find_background.py --size 128`, [[Find-Background]]) — not a region with faint nebulosity, or you neutralise real signal. If no truly neutral patch exists, prefer SCNR above.
 
 **ScreenTransferFunction** — verify background is neutral.
 
