@@ -134,7 +134,7 @@ master_rules:
 ### Step 7 — Generate the WBPP setup sheet
 
 1. Read `06_Metadata/Templates/WBPP_SETUP_TEMPLATE.md`.
-2. Fill placeholders: `{{object}} {{workflow}} {{sub_workflow}} {{filter}} {{exposure}} {{nights}} {{temp}} {{frames_accepted}} {{frames_total}} {{date}}`, the astrometric `{{ra}} {{dec}} {{obs_date}}`, the four `{{master_*}}` paths, `{{cull_summary}}`, and set `{{local_norm}}` = **Checked** if >1 night else Unchecked (with `{{local_norm_note}}`). Fill `{{dark_temp_warning}}`/`{{dark_temp_warning_block}}` if Step 4 flagged a temp mismatch; `{{sub_workflow_note}}` for HDR/combine.
+2. Fill placeholders: `{{object}}` (display name) + `{{obj}}` (folder slug, e.g. `NGC7000`), `{{workflow}} {{sub_workflow}} {{filter}} {{exposure}} {{nights}} {{temp}} {{frames_accepted}} {{frames_total}} {{date}}`, the astrometric `{{ra}} {{dec}}` and `{{obs_date}}` (a **date *and* time**, mid-session UTC, e.g. `2024-08-26 00:00 UTC` — read a light's `DATE-OBS`; filename timestamps are local), the four `{{master_*}}` paths, `{{flat_exposure}}` (the flat = dark-flat exposure, e.g. `10 ms`), `{{cull_summary}}`, and set `{{local_norm}}` = **Checked** if >1 night else Unchecked (with `{{local_norm_note}}`). Fill `{{dark_temp_warning}}`/`{{dark_temp_warning_block}}` if Step 4 flagged a temp mismatch; `{{sub_workflow_note}}` for HDR/combine.
 3. Write to `"$work_root/$OBJ/WBPP-Setup.md"`. Summarise the accept count + master set + any warnings to the user.
 
 ### Step 8 — Ongoing analysis (on request)
