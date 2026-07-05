@@ -149,6 +149,7 @@ At the start of a new session, read `06_Metadata/Agents/Claude/Session-Context.m
 | Command | Shortcut | Purpose |
 |---------|----------|---------|
 | `/session-plan` | `sp` | Plan a capture session for a given date |
+| `/process-object` | `po` | Set up, cull, and document WBPP processing for an object |
 | `/vault-health-fast` | `vhf` | Vault health check |
 | `/metadata-validate-fast` | `mvf` | YAML frontmatter validation |
 
@@ -159,6 +160,7 @@ Not slash commands — invoked directly from the shell. Run from repo root.
 | Script | Purpose |
 |--------|---------|
 | `python3 scripts/fov_atlas.py` | Regenerate the RedCat 51 FOV all-sky atlas PNG |
+| `python3 scripts/cull.py <folder>` | Directory light-frame quality culler (SubFrameSelector-equivalent); ranks + auto-rejects outliers, `--apply` moves rejects. Used by `/process-object`. See [[Frame-Culling]]. |
 | `python3 scripts/mount.py {status\|health\|firmware\|unpark\|timesync\|log}` | CEM26 read-only diagnostics + safe config — local MacBook tool only. **Don't run while ASIAIR is connected via TCP** (broadcast bridge — see [[Capture-Planning-Rules#Single-client invariant — mount.py vs ASIAIR]]). |
 
 ### Available Skills
@@ -181,7 +183,7 @@ Canonical routing for analytics questions — don't rebuild; update the underlyi
 | *"When did I image X?"* / *"what's the campaign history?"* | [[Campaign-Timeline]] (Mermaid Gantt + Dataview chronological log) |
 | *"Does X fit the RedCat 51 FOV?"* / *"is X reachable from the balcony?"* | [[FOV-Atlas]] (matplotlib all-sky + Stellarium Oculars workflow) |
 | *"What can I image this month?"* | [[Seasonal-Calendar]] |
-| *"Which PixInsight workflow / reference / QA doc do I use?"* | [[00_Index]] — PixInsight processing map of content, tiered (main / sub / reference / check) by folder and `workflow_tier`; Dataview live |
+| *"Where's the processing documentation?"* / *"which workflow, reference, calibration or QA doc do I use?"* | [[00_Processing-Index]] — master index for `04_Processing` (PixInsight tiered MOC → [[00_Index]], calibration library, reprocessing plan); Dataview live |
 | *"What are the rules for planning a session?"* | [[Capture-Planning-Rules]] — operational rules paid for in real mistakes; weather gate, multi-night strategy, balcony horizon caveats at az 130-150°, mount.py vs ASIAIR single-client invariant, mount safety. **Read this before drafting any session plan or using `scripts/mount.py`.** |
 
 Regenerating the FOV atlas PNG: `python3 scripts/fov_atlas.py` from repo root.

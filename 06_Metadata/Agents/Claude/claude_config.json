@@ -11,6 +11,13 @@
         "shortcut": "sp"
       }
     },
+    "processing": {
+      "process-object": {
+        "description": "Set up, cull, and document WBPP processing for a deep-sky object",
+        "file": "commands/processing/process-object.md",
+        "shortcut": "po"
+      }
+    },
     "system": {
       "vault-health-fast": {
         "description": "Comprehensive vault health check (orphans, broken links, routing)",

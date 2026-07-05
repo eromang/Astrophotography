@@ -58,6 +58,54 @@ Synthetic recovery is exact (Moffat 3.20 → 3.200 px, Gaussian 2.80 → 2.800 p
 
 ---
 
+## cull.py — directory light-frame culler (SubFrameSelector, offline)
+
+The batch driver the single-image tools lacked. Walks a folder of subs, measures each frame with
+`psf_image.measure()` (FWHM, eccentricity, star count, background, noise), ranks them by a composite
+weight, and **auto-flags statistical outliers** so only the frames worth stacking reach WBPP. The
+default run is a dry-run report; `--apply` **moves** rejects to a `Rejected/` folder — it never deletes.
+Reuses `frame_info.iter_files()` for enumeration and the spawn-`Pool` parallel pattern from
+`moving_object.py`. This is the engine behind [[../04_Processing/Pixinsight/Checks/Frame-Culling|Frame-Culling]] and `/process-object` Step 6.
+
+```bash
+# dry-run: ranked table + CSV, nothing moved
+python3 scripts/cull.py /Users/ericromang/Desktop/Astro/<OBJECT>/Lights
+
+# apply: move rejects to <OBJECT>/Rejected/ (never deletes)
+python3 scripts/cull.py .../Lights --apply
+
+# machine-readable (what /process-object parses)
+python3 scripts/cull.py .../Lights --json
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--max-fwhm-sigma` | 2.0 | reject FWHM > median + N×MAD (night-relative) |
+| `--max-ecc` | **0.70** | reject eccentricity above this (tuned for ASI2600MC+RedCat corners; lower to 0.60 for aggressive) |
+| `--min-stars` | 50 | reject frames with fewer usable star fits |
+| `--max-bg-sigma` | off | also reject background > median + N×MAD (clouds/moon) |
+| `--jobs` | 0 | parallel workers (0 = all cores) |
+| `--recursive` / `--csv` / `--top` / `--reject-dir` | — | recurse · CSV path · print top-N + rejects · reject folder name |
+
+| Reject reason | Meaning |
+|---|---|
+| `fwhm` / `ecc` / `stars` / `bg` | over the respective threshold |
+| `unmeasurable` | no usable star fit (cloud/trail/defocus) — flagged, batch survives |
+| `unreadable` | header/pixel read failed (e.g. compressed XISF) |
+
+Real run — NGC 7000 (288 subs, L-Pro): FWHM median 2.19 px; because RedCat corner stars sit at
+ecc ≈ 0.66, `--max-ecc 0.60` keeps only 69 frames but the default **0.70 keeps 224** — eccentricity is
+the per-target knob on this rig. ⚠️ Compressed XISF is flagged `unreadable`, not fatal — re-export
+uncompressed or run on the ASIAIR `.fit` originals.
+
+### Tests
+
+```bash
+python3 scripts/test_cull.py     # ranking, outlier rejection, --apply moves, JSON/CSV schema
+```
+
+---
+
 ## gradient_check.py — did gradient removal flatten the sky without eating the object?
 
 QA for a gradient-correction step (**GraXpert / MGC / DBE**). Quantifies the two things that matter on a frame-filling nebula like M42: did it **flatten the background**, and did it **avoid eating the faint outer wings** (the over-subtraction failure). Reads the corrected image (and optionally the background model), or A/B-compares two corrected images of the same field to pick a winner. Reuses `psf_image.py`'s XISF/FITS readers. Full guide + interpretation in [[Gradient-Check]].
