@@ -143,7 +143,7 @@ As the user drops intermediate outputs into `Results/` (or shares a screenshot) 
 
 | Phase | Script | Reads |
 |---|---|---|
-| Gradient / background removal | `gradient_check.py` | [[Gradient-Check]] |
+| Gradient / background removal | `graxpert.py` (run + QA) · `gradient_check.py` (QA only) | [[GraXpert-Auto]] · [[Gradient-Check]] |
 | Star sharpening (BXT) | `star_halos.py` + `psf_image.py` | [[Star-Halos]] |
 | Denoise (NXT) | `nxt_advisor.py` | [[NXT-Advisor]] |
 | SPCC / background ROI | `find_background.py` | [[Find-Background]] |

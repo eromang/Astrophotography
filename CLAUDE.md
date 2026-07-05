@@ -161,6 +161,7 @@ Not slash commands — invoked directly from the shell. Run from repo root.
 |--------|---------|
 | `python3 scripts/fov_atlas.py` | Regenerate the RedCat 51 FOV all-sky atlas PNG |
 | `python3 scripts/cull.py <folder>` | Directory light-frame quality culler (SubFrameSelector-equivalent); ranks + auto-rejects outliers, `--apply` moves rejects. Used by `/process-object`. See [[Frame-Culling]]. |
+| `python3 scripts/graxpert.py <master>` | Headless GraXpert background extraction + `gradient_check` QA gate (`imprint_corr`); `--sweep` picks the best smoothing. See [[GraXpert-Auto]]. |
 | `python3 scripts/mount.py {status\|health\|firmware\|unpark\|timesync\|log}` | CEM26 read-only diagnostics + safe config — local MacBook tool only. **Don't run while ASIAIR is connected via TCP** (broadcast bridge — see [[Capture-Planning-Rules#Single-client invariant — mount.py vs ASIAIR]]). |
 
 ### Available Skills

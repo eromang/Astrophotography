@@ -141,6 +141,48 @@ python3 scripts/test_gradient_check.py   # synthetic gradient+nebula: flatness, 
 
 ---
 
+## graxpert.py — headless GraXpert background extraction + QA gate
+
+Automates the gradient step end to end. Runs GraXpert's command-line background-extraction
+(`GraXpert -cli`), saves the corrected image **and the background model** (`-bg`), then pipes both
+through `gradient_check.py` and applies a pass/fail gate on **`imprint_corr`** (>0.30 = the model
+traced the nebula → over-subtraction). `--sweep` compares several smoothings and picks the best
+objectively — the [[../04_Processing/Pixinsight/Checks/Gradient-MGC-vs-GraXpert-M42|GraXpert-vs-MGC]]
+method, automated. Full guide: [[../04_Processing/Pixinsight/Checks/GraXpert-Auto|GraXpert-Auto]].
+
+```bash
+# single run at a smoothing, with QA verdict
+python3 scripts/graxpert.py MasterLight.xisf --smoothing 0.9
+
+# objective smoothing sweep → prints a ranked table + winner
+python3 scripts/graxpert.py MasterLight.xisf --sweep 0.5,0.7,0.9
+
+# machine-readable (for /process-object)
+python3 scripts/graxpert.py MasterLight.xisf --smoothing 0.9 --json
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--smoothing` | 0.9 | GraXpert smoothing 0–1 (higher = gentler; 0.8–0.9 for frame-fillers) |
+| `--sweep` | — | comma list to compare + auto-pick, e.g. `0.5,0.7,0.9` |
+| `--correction` | Subtraction | Subtraction or Division |
+| `--imprint-max` | 0.30 | fail if `imprint_corr` exceeds this |
+| `--gpu` / `--binary` / `--output` | — | GPU on/off · GraXpert path (or `$GRAXPERT_BIN`) · output path |
+
+Finds GraXpert at `$GRAXPERT_BIN` → `/Applications/GraXpert.app/…` → `PATH`. Real run — NGC 7000
+(0.9): `imprint_corr −0.137`, contrast 0.037, 0% negatives → **PASS** (background removed, nebula
+kept); the headless result was bit-for-bit identical to the manual GUI run.
+
+### Tests
+
+```bash
+python3 scripts/test_graxpert.py     # verdict, sweep selection, JSON parse, binary discovery (10 tests)
+```
+
+Pure decision logic is tested without GraXpert; a smoke test confirms discovery if it's installed.
+
+---
+
 ## find_background.py — find the optimal background ROI (fast)
 
 A numpy / integral-image reimplementation of the SetiAstro **FindBackground.js** PixInsight script. Finds the **darkest, flattest `size`×`size` window** — the background region to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[Find-Background]].
