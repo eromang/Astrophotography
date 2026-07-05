@@ -385,6 +385,8 @@ Skip channel extraction entirely. Simply stretch and color-balance manually with
 
 > **HDR targets** (bright core nebulae like M42, M16, M17): Use [[HDR-Workflow]] instead of GHS.
 
+> 🟢 **Stretch LINKED, not unlinked.** Use a **linked** stretch (one transfer function across all channels) to preserve your colour balance — whether the natural SPCC colour (2.4) or the HOO palette. An **unlinked** stretch re-balances each channel to its own histogram and destroys that balance. Applies to all options below; fix any residual cast afterwards with **BackgroundNeutralization**, not by going unlinked.
+
 **Option A: Multiscale Adaptive Stretch** (modern, recommended)
 - The PI 2026 method — stretches faint and bright structures at independent scales, lifting nebula detail without crushing bright cores; well-suited to the strong dynamic range of dual-band emission fields. See [[Multiscale Adaptive Stretch – Das bietet die neue Stretch-Methode mit PixInsight 2026]].
 - Apply to the **starless** HOO composite; tune on a preview, then clean with the final NoiseXTerminator pass (4.4).
@@ -397,6 +399,10 @@ Skip channel extraction entirely. Simply stretch and color-balance manually with
 **Option C: HistogramTransformation**
 - Drag midtone slider to the right of the histogram peak
 - Multiple small stretches are better than one aggressive stretch
+
+**Option D: Bill's Stretch (Linked) V6** — Bill Blanshan PixelMath (`Bills_Stretch_Linked_V6`)
+- A single-expression MTF stretch from the **combined** channel median/MAD → one transfer function for all channels (colour-preserving; use the **Linked**, not Unlinked, variant).
+- Parameters: **Stretch** (target background, default 0.20 — **reduce for denoised images**, start ~0.15), **Clip** (shadow black-point in MAD-σ, default 2.8 — raise to ~**3.0** to protect faint dual-band signal), **Curve** (default 1.00; bump to **1.03–1.05** if a bright core/rim blows out). Apply **once** on the linear starless composite. Full parameter table + worked values: [[RGB-Workflow#3.1 Stretch]].
 
 ### 4.2 Color Curves Adjustment
 
