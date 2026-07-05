@@ -1,6 +1,7 @@
 ---
 title: "PixInsight HDR Workflow"
 type: processing-workflow
+workflow_tier: sub
 software: "PixInsight"
 tags:
   - processing/pixinsight

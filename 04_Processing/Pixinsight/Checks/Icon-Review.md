@@ -1,6 +1,7 @@
 ---
 title: "Process Icon Review"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

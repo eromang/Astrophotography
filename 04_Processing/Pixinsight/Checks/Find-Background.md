@@ -1,6 +1,7 @@
 ---
 title: "Find Background — fast background ROI finder"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

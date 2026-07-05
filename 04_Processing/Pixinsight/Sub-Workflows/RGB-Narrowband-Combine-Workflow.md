@@ -1,6 +1,7 @@
 ---
 title: "PixInsight RGB + Narrowband Combine Workflow (HORGB)"
 type: processing-workflow
+workflow_tier: sub
 software: "PixInsight"
 tags:
   - processing/pixinsight

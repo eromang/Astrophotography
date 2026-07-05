@@ -1,6 +1,7 @@
 ---
 title: "PixInsight Open Star Cluster Workflow"
 type: processing-workflow
+workflow_tier: main
 software: "PixInsight"
 tags:
   - processing/pixinsight

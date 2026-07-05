@@ -1,6 +1,7 @@
 ---
 title: "Gradient Removal — MGC+DR2 vs GraXpert (M42 field study)"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

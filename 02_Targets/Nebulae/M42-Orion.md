@@ -101,14 +101,14 @@ Full reprocess of the 100 × 160 s FQuad stack on the **natural-colour (non-HOO)
 **Pipeline (corrected order):** GraXpert 0.8 → BXT Correct Only → **SPCC (star-full)** → BXT Sharpen (Adjust Star Halos **−0.20**, Sharpen Stars 0.15, PSF 2.5) → SXT (Unscreen off, Large Overlap on) → NXT → **MAS → HDRMT** → BackgroundNeutralization → SCNR → saturation → screen-blend stars → deepen sky.
 
 **Lessons (M42-specific):**
-- 🔴 **Drop HOO for M42.** It's broadband-rich (strong Ha *and* OIII), so the **natural SPCC colour is already vivid**; the HOO remap (R=Ha, G=B=OIII) added **chromatic G=B colour noise for no benefit**. We ran HOO first, hit the noise, and restarted natural-colour — far cleaner. Reserve HOO/Foraxx for *faint dual-narrowband* targets. See [[../../04_Processing/Pixinsight/QuadBand-OSC-Workflow]] Phase 3.
+- 🔴 **Drop HOO for M42.** It's broadband-rich (strong Ha *and* OIII), so the **natural SPCC colour is already vivid**; the HOO remap (R=Ha, G=B=OIII) added **chromatic G=B colour noise for no benefit**. We ran HOO first, hit the noise, and restarted natural-colour — far cleaner. Reserve HOO/Foraxx for *faint dual-narrowband* targets. See [[QuadBand-OSC-Workflow]] Phase 3.
 - **SPCC needs stars → run it before StarXTerminator** (it photometers stars; can't run on the starless). Was a workflow-order bug — fixed at QuadBand §2.4.
-- **HDRMT has an Intensity slider** (default 1.0 = max) — use **~0.5**, and keep **Deringing ~0.05** (the ~0.5 default greys the core to mush). See [[../../04_Processing/Pixinsight/HDR-Workflow]].
+- **HDRMT has an Intensity slider** (default 1.0 = max) — use **~0.5**, and keep **Deringing ~0.05** (the ~0.5 default greys the core to mush). See [[HDR-Workflow]].
 - **MAS low DRC (0.20)** for the bright core (the core is HDRMT's job, not DRC's); Aggressiveness ~0.5; Saturation off (add later).
 - **BXT Adjust Star Halos −0.20** cut the bright-star halos **48.6 %** (measured via `star_halos.py`); the residual is partly inherent (covered at reintegration + targeted cleanup).
-- **GraXpert 0.8 beat MGC+DR2** (retained): [[../../04_Processing/Pixinsight/Gradient-MGC-vs-GraXpert-M42]].
+- **GraXpert 0.8 beat MGC+DR2** (retained): [[Gradient-MGC-vs-GraXpert-M42]].
 
-**QA scripts built during this reprocess:** [[../../04_Processing/Pixinsight/Find-Background]], [[../../04_Processing/Pixinsight/Star-Halos]], [[../../04_Processing/Pixinsight/NXT-Advisor]] (+ [[../../04_Processing/Pixinsight/Gradient-Check]]).
+**QA scripts built during this reprocess:** [[Find-Background]], [[Star-Halos]], [[NXT-Advisor]] (+ [[Gradient-Check]]).
 
 **Output:** `M42_FINAL_v2.xisf` / `.jpg` (T7: `…/M42_Orion/2026/`). Working set was staged at `~/Desktop/Astro/M42_HDR_Reprocess/` (intermediates reproducible from the master).
 

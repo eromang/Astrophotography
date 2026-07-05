@@ -1,6 +1,7 @@
 ---
 title: "Star Console (Hidden Light Photography) Reference"
 type: processing-workflow
+workflow_tier: reference
 software: "PixInsight"
 script: "Star Console"
 author: "Hidden Light Photography (Tony)"

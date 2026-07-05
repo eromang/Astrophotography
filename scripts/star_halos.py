@@ -32,7 +32,7 @@ Usage
     python3 scripts/star_halos.py img.xisf --stars 80 --json
 
 Reuses psf_image.py (read_image / estimate_background / detect_stars).
-Run from repo root. Doc: 04_Processing/Pixinsight/Star-Halos.md  ·  Tests: scripts/test_star_halos.py
+Run from repo root. Doc: 04_Processing/Pixinsight/Checks/Star-Halos.md  ·  Tests: scripts/test_star_halos.py
 """
 
 import argparse

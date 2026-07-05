@@ -1,6 +1,7 @@
 ---
 title: "Gradient-Check — gradient-correction QA tool"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

@@ -25,15 +25,15 @@ Astrophotography knowledge base. See `CLAUDE.md` at root for full conventions.
 
 | Workflow | File | Use for |
 |---|---|---|
-| RGB Broadband | `04_Processing/Pixinsight/RGB-Workflow.md` | Galaxies, reflection nebulae (L-Pro) |
-| Open Star Cluster | `04_Processing/Pixinsight/OpenCluster-Workflow.md` | Star clusters — drizzle, star/starless separation, colour-pop (L-Pro) |
-| QuadBand Narrowband | `04_Processing/Pixinsight/QuadBand-OSC-Workflow.md` | Emission nebulae (Quad Band) |
-| HDR | `04_Processing/Pixinsight/HDR-Workflow.md` | Bright-core targets (M42, M16, M31 nucleus) |
-| DBE Reference | `04_Processing/Pixinsight/DBE-Reference.md` | Gradient removal fallback |
-| Workflow Gaps | `04_Processing/Pixinsight/Workflow-Gaps.md` | Topics still to clarify |
-| Process Icons | `04_Processing/Pixinsight/Icon-Review.md` | PI icon inventory and updates needed |
-| Modules | `04_Processing/Pixinsight/Modules.md` | Installed PI modules and scripts |
-| Star Console | `04_Processing/Pixinsight/Star-Console-Reference.md` | HLP script — auto FWHM→BXT + SXT star removal; SubFrame Star Check |
+| RGB Broadband | `04_Processing/Pixinsight/Workflows/RGB-Workflow.md` | Galaxies, reflection nebulae (L-Pro) |
+| Open Star Cluster | `04_Processing/Pixinsight/Workflows/OpenCluster-Workflow.md` | Star clusters — drizzle, star/starless separation, colour-pop (L-Pro) |
+| QuadBand Narrowband | `04_Processing/Pixinsight/Workflows/QuadBand-OSC-Workflow.md` | Emission nebulae (Quad Band) |
+| HDR | `04_Processing/Pixinsight/Sub-Workflows/HDR-Workflow.md` | Bright-core targets (M42, M16, M31 nucleus) |
+| DBE Reference | `04_Processing/Pixinsight/References/DBE-Reference.md` | Gradient removal fallback |
+| Workflow Gaps | `04_Processing/Pixinsight/Checks/Workflow-Gaps.md` | Topics still to clarify |
+| Process Icons | `04_Processing/Pixinsight/Checks/Icon-Review.md` | PI icon inventory and updates needed |
+| Modules | `04_Processing/Pixinsight/References/Modules.md` | Installed PI modules and scripts |
+| Star Console | `04_Processing/Pixinsight/References/Star-Console-Reference.md` | HLP script — auto FWHM→BXT + SXT star removal; SubFrame Star Check |
 
 ---
 

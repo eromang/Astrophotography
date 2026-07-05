@@ -25,7 +25,7 @@ Run from the repo root:
     python3 scripts/gradient_check.py corrected.xisf --model bg.xisf --png out
     python3 scripts/gradient_check.py methodB.xisf --against methodA.xisf --json
 
-See 04_Processing/Pixinsight/Gradient-Check.md and the gradient sections of the
+See 04_Processing/Pixinsight/Checks/Gradient-Check.md and the gradient sections of the
 QuadBand-OSC / RGB workflows.
 """
 from __future__ import annotations

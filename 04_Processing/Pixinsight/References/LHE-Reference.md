@@ -1,6 +1,7 @@
 ---
 title: "LocalHistogramEqualization (LHE) Reference"
 type: processing-workflow
+workflow_tier: reference
 software: "PixInsight"
 tags:
   - processing/pixinsight

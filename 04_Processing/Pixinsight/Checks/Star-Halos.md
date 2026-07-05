@@ -1,6 +1,7 @@
 ---
 title: "Star Halos — measure & set BXT Sharpen star values"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

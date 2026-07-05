@@ -22,7 +22,7 @@ Usage
 -----
     python3 scripts/nxt_advisor.py <image.xisf> [--size 200] [--json]
 
-Run from repo root. Doc: 04_Processing/Pixinsight/NXT-Advisor.md
+Run from repo root. Doc: 04_Processing/Pixinsight/Checks/NXT-Advisor.md
 Tests: scripts/test_nxt_advisor.py
 """
 

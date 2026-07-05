@@ -247,7 +247,7 @@ Astrometric solution completed: ...RGB_drizzle_2x.xisf           ✓
 Astrometric solution completed: ...RGB_drizzle_2x_autocrop.xisf  ✓
 ```
 
-Per [[../../04_Processing/Pixinsight/RGB-Workflow#2.2 ImageSolver]]: *"ImageSolver is needed if WBPP didn't solve the image or if the autocrop lost the solution."* Neither applies — **skip Phase 2 step 2.2** and proceed directly to:
+Per [[RGB-Workflow#2.2 ImageSolver]]: *"ImageSolver is needed if WBPP didn't solve the image or if the autocrop lost the solution."* Neither applies — **skip Phase 2 step 2.2** and proceed directly to:
 - 2.1 AutoStretch (visual sanity)
 - 2.3 Gradient Removal (MGC with MARS DR1 now that T7 is plugged in; GraXpert fallback if MARS lacks broadband coverage for this field)
 - 2.4 BlurXTerminator Correct Only
@@ -322,7 +322,7 @@ Final: `Results/Mel-111.jpg` (12088×7814) — copied to vault as [[Mel111-Coma#
 
 ## Notes
 
-- All 5 WBPP test runs produced identical `1 solved, 3 failed` astrometric output. The "failed" entries are autocrop variants per [[../../04_Processing/Pixinsight/RGB-Workflow#2.2 ImageSolver]]; not a real bug.
+- All 5 WBPP test runs produced identical `1 solved, 3 failed` astrometric output. The "failed" entries are autocrop variants per [[RGB-Workflow#2.2 ImageSolver]]; not a real bug.
 - Phase 2 standalone ImageSolver is the path to embed the astrometric solution into the drizzle 2x autocrop master.
 - T7 SSD must be connected for the full-calibration final run (bias + flat + dark flat) — current preview pipeline is lights+darks only, so masters retain vignetting and dust shadow artefacts that flats would correct.
 - See [[2026-05-25-Capture]] for capture-side details (autorun log, AutoFocus events, end-of-session shutdown timing).

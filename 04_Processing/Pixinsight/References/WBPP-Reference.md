@@ -1,6 +1,7 @@
 ---
 title: "WBPP Settings Reference"
 type: processing-workflow
+workflow_tier: reference
 software: "PixInsight"
 tags:
   - processing/pixinsight

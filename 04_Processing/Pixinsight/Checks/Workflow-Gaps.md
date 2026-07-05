@@ -1,6 +1,7 @@
 ---
 title: "Processing Workflow Knowledge Gaps"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

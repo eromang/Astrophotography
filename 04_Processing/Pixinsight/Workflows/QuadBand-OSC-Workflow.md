@@ -1,6 +1,7 @@
 ---
 title: "PixInsight Quad Band OSC Workflow"
 type: processing-workflow
+workflow_tier: main
 software: "PixInsight"
 tags:
   - processing/pixinsight

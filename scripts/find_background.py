@@ -46,7 +46,7 @@ Options:
     --png PATH          Write a stretched preview PNG with the ROI box drawn
     --json              Emit machine-readable JSON instead of the text report
 
-Run from the repo root. Companion doc: 04_Processing/Pixinsight/Find-Background.md
+Run from the repo root. Companion doc: 04_Processing/Pixinsight/Checks/Find-Background.md
 Tests: scripts/test_find_background.py
 """
 

@@ -1,6 +1,7 @@
 ---
 title: "NXT Advisor — NoiseXTerminator settings from noise structure"
 type: processing-workflow
+workflow_tier: check
 software: "PixInsight"
 tags:
   - processing/pixinsight

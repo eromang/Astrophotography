@@ -22,7 +22,7 @@ Output: `03_Techniques/images/fov-atlas-allsky.png`. Embedded in [[../03_Techniq
 
 ## psf_image.py — offline PSF / FWHM measurement (PixInsight PSFImage equivalent)
 
-Offline replacement for PixInsight's **PSFImage** script (Hartmut V. Bornemann). Detects stars, fits an elliptical **Moffat/Gaussian** PSF to the best ~50, and reports the **median FWHM → the number you put in BlurXTerminator's PSF Diameter**. Optionally renders a synthetic PSF image (FITS, the "external PSF" use) and a per-star CSV. Referenced from [[../04_Processing/Pixinsight/RGB-Workflow.md#2.5 Star Sharpening]].
+Offline replacement for PixInsight's **PSFImage** script (Hartmut V. Bornemann). Detects stars, fits an elliptical **Moffat/Gaussian** PSF to the best ~50, and reports the **median FWHM → the number you put in BlurXTerminator's PSF Diameter**. Optionally renders a synthetic PSF image (FITS, the "external PSF" use) and a per-star CSV. Referenced from [[RGB-Workflow#2.5 Star Sharpening]].
 
 Stdlib + **numpy/scipy** only — no astropy/photutils. Reads **FITS** (`.fit/.fits`) and **uncompressed monolithic XISF** (`.xisf`, Float32/UInt16).
 
@@ -60,7 +60,7 @@ Synthetic recovery is exact (Moffat 3.20 → 3.200 px, Gaussian 2.80 → 2.800 p
 
 ## gradient_check.py — did gradient removal flatten the sky without eating the object?
 
-QA for a gradient-correction step (**GraXpert / MGC / DBE**). Quantifies the two things that matter on a frame-filling nebula like M42: did it **flatten the background**, and did it **avoid eating the faint outer wings** (the over-subtraction failure). Reads the corrected image (and optionally the background model), or A/B-compares two corrected images of the same field to pick a winner. Reuses `psf_image.py`'s XISF/FITS readers. Full guide + interpretation in [[../04_Processing/Pixinsight/Gradient-Check.md]].
+QA for a gradient-correction step (**GraXpert / MGC / DBE**). Quantifies the two things that matter on a frame-filling nebula like M42: did it **flatten the background**, and did it **avoid eating the faint outer wings** (the over-subtraction failure). Reads the corrected image (and optionally the background model), or A/B-compares two corrected images of the same field to pick a winner. Reuses `psf_image.py`'s XISF/FITS readers. Full guide + interpretation in [[Gradient-Check]].
 
 ```bash
 python3 scripts/gradient_check.py corrected.xisf --model bg.xisf --png /tmp/gc   # single + model
@@ -95,7 +95,7 @@ python3 scripts/test_gradient_check.py   # synthetic gradient+nebula: flatness, 
 
 ## find_background.py — find the optimal background ROI (fast)
 
-A numpy / integral-image reimplementation of the SetiAstro **FindBackground.js** PixInsight script. Finds the **darkest, flattest `size`×`size` window** — the background region to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[../04_Processing/Pixinsight/Find-Background.md]].
+A numpy / integral-image reimplementation of the SetiAstro **FindBackground.js** PixInsight script. Finds the **darkest, flattest `size`×`size` window** — the background region to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[Find-Background]].
 
 **Faster than the JS:** FindBackground.js samples pixels one-by-one in PixInsight's JS engine (O(N·window²)) then *approximates* with gradient descent. This computes per-window mean+stddev for **every** position in one O(N) pass via **integral images**, then takes the **exact** global minimum — **~2 s on a 96 MP drizzled master vs minutes**.
 
@@ -126,7 +126,7 @@ python3 scripts/test_find_background.py   # integral vs brute-force, blob/gradie
 
 ## star_halos.py — measure star halos; suggest BXT Sharpen values
 
-Turns "the halos look less visible" into a **number**, and suggests BlurXTerminator **Adjust Star Halos** + **Sharpen Stars** starting values. For the brightest unsaturated stars it builds a background-subtracted radial profile, measures the **halo index** (mean normalised flux at 2.5–5× the core HWHM, where a clean PSF ≈ 0), and takes the **bright-star p90** (halos are a bright-star phenomenon — the median is dominated by faint clean stars). FWHM comes from `psf_image.py`'s Moffat fit; both readers/detection are reused from `psf_image`. Full guide: [[../04_Processing/Pixinsight/Star-Halos.md]].
+Turns "the halos look less visible" into a **number**, and suggests BlurXTerminator **Adjust Star Halos** + **Sharpen Stars** starting values. For the brightest unsaturated stars it builds a background-subtracted radial profile, measures the **halo index** (mean normalised flux at 2.5–5× the core HWHM, where a clean PSF ≈ 0), and takes the **bright-star p90** (halos are a bright-star phenomenon — the median is dominated by faint clean stars). FWHM comes from `psf_image.py`'s Moffat fit; both readers/detection are reused from `psf_image`. Full guide: [[Star-Halos]].
 
 ```bash
 python3 scripts/star_halos.py img.xisf                       # halo index + suggested Adjust Star Halos / Sharpen Stars
@@ -156,7 +156,7 @@ python3 scripts/test_star_halos.py   # haloed>clean, clean-low, FWHM recovery, m
 
 ## nxt_advisor.py — NoiseXTerminator settings from noise structure
 
-Measures the **structure** of an image's noise (in a signal-free patch via `find_background`) and suggests **NXT separation-mode** settings. The *Denoise amount* (~0.85) is taste; what it measures is the **colour-vs-intensity ratio** (how hard to push colour), the **noise correlation scale** → **HF/LF Scale**, and the noise level → **iterations**. Reuses `find_background`. Full guide: [[../04_Processing/Pixinsight/NXT-Advisor.md]].
+Measures the **structure** of an image's noise (in a signal-free patch via `find_background`) and suggests **NXT separation-mode** settings. The *Denoise amount* (~0.85) is taste; what it measures is the **colour-vs-intensity ratio** (how hard to push colour), the **noise correlation scale** → **HF/LF Scale**, and the noise level → **iterations**. Reuses `find_background`. Full guide: [[NXT-Advisor]].
 
 ```bash
 python3 scripts/nxt_advisor.py img.xisf            # measured noise + suggested HF/LF int+colour, scale, iterations

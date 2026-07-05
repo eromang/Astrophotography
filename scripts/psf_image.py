@@ -11,8 +11,8 @@ Pure numpy + scipy. Reads FITS (.fit/.fits) and uncompressed monolithic XISF
 
     python3 scripts/psf_image.py <image> [options]
 
-Reference: PixInsight PSFImage by Hartmut V. Bornemann. See the vault doc
-04_Processing/Pixinsight/PSFImage-Offline.md.
+Reference: PixInsight PSFImage by Hartmut V. Bornemann. Documented in
+scripts/README.md (psf_image.py section).
 """
 from __future__ import annotations
 import argparse
