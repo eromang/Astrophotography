@@ -83,6 +83,18 @@ def test_avoids_dark_nebula():
     assert _in_rect(res_dark, 20, 20, 80, 80), "darkest mode should find the dark patch"
 
 
+def test_avoids_red_nebulosity():
+    # colour image: left half is faint red (Ha near sky luminance), right half neutral sky.
+    # sky mode must pick the NEUTRAL half — chroma, not brightness, identifies real sky.
+    rng = np.random.default_rng(5)
+    img = np.full((3, 200, 400), 0.05, np.float32) + rng.normal(0, 0.002, (3, 200, 400)).astype(np.float32)
+    img[0, :, :200] += 0.010                  # boost R in the left half -> reddish nebulosity
+    res = fb.find_background(img, size=40)     # sky mode
+    r, g, b = res["channel_brightness"]
+    assert res["x"] + res["size"] // 2 > 200, "chose the red (left) half (x=%d)" % res["x"]
+    assert abs(r - g) < 0.002, "ROI is not colour-neutral (R-G=%.4f)" % (r - g)
+
+
 def test_avoids_stars_when_clean_exists():
     # left half is a dense star grid, right half is clean sky -> pick the right half,
     # and the chosen ROI must contain zero star pixels.

@@ -187,7 +187,12 @@ Pure decision logic is tested without GraXpert; a smoke test confirms discovery 
 
 A numpy / integral-image tool that finds the best `size`×`size` background window — to feed an SPCC neutralization ROI, a MultiscaleAdaptiveStretch background reference, BackgroundNeutralization, or DBE sampling. Reuses `psf_image.py`-style XISF/FITS reading. Full guide in [[Find-Background]].
 
-**Default `sky` mode targets the *representative sky* and rejects contamination** (this is what SPCC/DBE want): it penalises windows **darker than sky** (dark nebulae — the failure that makes a "darkest window" finder pick exactly the wrong patch) and **brighter than sky** (nebulosity), and it **rejects windows containing stars** via a fast star-pixel-count map (hard-prefers fully star-free windows; in dense fields it falls back to picking the least-contaminated one). `--darkest` restores the legacy SetiAstro FindBackground.js behaviour (darkest+flattest) for when you genuinely want the lowest point (e.g. a raw uncorrected gradient).
+**Default `sky` mode targets the *representative sky* and rejects contamination** (this is what SPCC/DBE want). It rejects three failure modes a naive "darkest window" finder walks straight into:
+- **dark nebulae** — windows darker than sky (a "darkest" finder picks exactly the wrong patch);
+- **stars** — via a fast star-pixel-count map (hard-prefers fully star-free windows; in dense fields falls back to least-contaminated);
+- **emission nebulosity** — for colour images, a **chroma (colour-neutrality)** term: real sky is grey, faint Ha wings are red. On a frame-filling nebula the *luminance* median is itself lifted by pervasive faint Ha, so **chroma is a more reliable "this is sky" signal than brightness** — it finds a neutral grey patch, not a red wing at the same brightness.
+
+`--darkest` restores the legacy SetiAstro FindBackground.js behaviour (darkest+flattest) for when you genuinely want the lowest point (e.g. a raw uncorrected gradient).
 
 **Faster than the JS:** FindBackground.js samples pixels one-by-one in PixInsight's JS engine (O(N·window²)) then *approximates* with gradient descent. This computes per-window mean+stddev for **every** position in one O(N) pass via **integral images**, then takes the **exact** global minimum — **~2 s on a 96 MP drizzled master vs minutes**.
 
@@ -207,7 +212,7 @@ python3 scripts/find_background.py img.xisf --exclude 5000,3000,2000,2000 --png 
 | `--png PATH` | — | stretched preview with the ROI box drawn (`.png` auto-appended if omitted) |
 | `--json` | — | machine-readable output (includes `sky_target`, `stars_in_roi`) |
 
-Real run — NGC 7000 (dense Cygnus field): the legacy darkest mode landed a 256 px box on a +110σ star; `sky` mode at 128 px returns a star-free box **at** the sky level (`stars_in_roi 0`, mean = sky, std 0.00008). In dense fields, drop `--size` until `stars_in_roi` reaches 0.
+Real run — NGC 7000 (dense Cygnus field): legacy darkest mode landed a 256 px box on a +110σ star; an early `sky` version returned a star-free box that was still **reddish** (R/G 1.026 — faint Ha at sky luminance); the chroma-aware `sky` mode returns a **neutral** box (R=G=B, `chroma 3e-7`, `stars_in_roi 0`). The `--json`/CLI report `sky_target`, `stars_in_roi`, and `chroma` (0 = neutral grey). In dense fields, drop `--size` until `stars_in_roi` reaches 0.
 
 ### Tests
 

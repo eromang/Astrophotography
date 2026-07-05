@@ -13,7 +13,12 @@ tags:
 
 Run it on the saved `.xisf`/`.fit`; it prints the ROI `X / Y / Width / Height` to paste into the process that needs a background region.
 
-> **Default `sky` mode targets *representative sky* and rejects contamination.** A naive "darkest window" finder lands on **dark nebulosity** (below true sky) — the worst possible SPCC/DBE reference, since it makes the tool treat the dark-nebula level as zero and over-subtract everywhere. `sky` mode instead penalises windows darker *or* brighter than the sky level, and **rejects windows containing stars** (fast star-pixel-count map; hard-prefers star-free windows, falls back to least-contaminated in dense fields). Reports `stars_in_roi` and `sky_target`. Use `--darkest` for the legacy behaviour (e.g. sampling a raw uncorrected gradient). In a dense star field, shrink `--size` until `stars_in_roi` hits 0.
+> **Default `sky` mode targets *representative sky* and rejects contamination** — three failure modes a naive "darkest window" finder falls into:
+> - **dark nebulosity** (below true sky) — the worst SPCC/DBE reference, since the tool then treats the dark-nebula level as zero and over-subtracts everywhere;
+> - **stars** — fast star-pixel-count map (hard-prefers star-free windows; least-contaminated fallback in dense fields);
+> - **emission nebulosity** — a **chroma** term (colour images): real sky is grey, faint Ha wings are red. On a frame-filling nebula the *luminance* median is lifted by pervasive faint Ha, so a box can be flat, star-free and at "sky" brightness yet **reddish** — chroma catches that where brightness can't.
+>
+> Reports `sky_target`, `stars_in_roi`, `chroma` (0 = neutral). Use `--darkest` for the legacy lowest-point behaviour (e.g. sampling a raw uncorrected gradient). In a dense star field, shrink `--size` until `stars_in_roi` hits 0.
 
 ---
 

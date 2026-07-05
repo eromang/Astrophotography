@@ -68,6 +68,9 @@ TARGET_MEDIAN = 0.5           # JS targetMedian
 FLAT_W = 1.0                  # weight of the flatness (std) term
 STAR_PENALTY = 400.0          # penalty per unit star-pixel fraction (dense-field fallback)
 STAR_K = 5.0                  # star mask = pixels brighter than sky + STAR_K * sigma
+CHROMA_W = 3.0                # weight of the colour-neutrality term (colour images only)
+DARK_W = 1.0                  # weight of the dark-nebula floor
+DARK_TOL = 3.0                # allow sky up to DARK_TOL*sigma below the (nebula-biased) median
 
 
 # ---------------------------------------------------------------------------
@@ -233,6 +236,7 @@ def find_background(arr, size=50, exclude=None, scale=1, mode="sky"):
     ssize = max(1, size // scale)
     mean, std = box_mean_std(B, ssize)
 
+    chroma_map = None
     if mode == "darkest":
         sdev_norm = normalization(B, ssize)
         scores = score_map(mean, std, sdev_norm)
@@ -244,7 +248,26 @@ def find_background(arr, size=50, exclude=None, scale=1, mode="sky"):
         fin = np.isfinite(mean)
         close_scale = max(_mad_sigma(mean[fin])[1], sigma, 1e-9)
         std_scale = max(float(np.median(std[fin])), 1e-12)
-        base = np.abs(mean - sky) / close_scale + FLAT_W * std / std_scale
+
+        # colour neutrality: emission nebulosity is coloured; real sky is grey. On a
+        # frame-filling nebula the *luminance* median is lifted by faint Ha, so chroma
+        # is a more reliable "this is sky" signal than brightness. (colour images only)
+        chroma_map = None
+        if arr.shape[0] >= 3:
+            cmeans = [box_mean_std(arr[c][::scale, ::scale] if scale > 1 else arr[c], ssize)[0]
+                      for c in range(3)]
+            gray = sum(cmeans) / 3.0
+            chroma_map = sum(np.abs(cm - gray) for cm in cmeans)
+            chroma_scale = max(float(np.median(chroma_map[fin])), 1e-12)
+            chroma_term = CHROMA_W * chroma_map / chroma_scale
+        else:
+            chroma_term = 0.0
+
+        dark = np.maximum((sky - mean) - DARK_TOL * sigma, 0.0)   # only-below floor: dark nebula
+        base = FLAT_W * std / std_scale + DARK_W * dark / close_scale + chroma_term
+        if arr.shape[0] < 3:                        # mono: no colour signal -> use brightness closeness
+            base = base + np.abs(mean - sky) / close_scale
+
         star_free = star_cnt == 0
         if star_free.any():                         # hard-prefer star-free windows if any exist
             scores = np.where(star_free, base, np.inf)
@@ -276,6 +299,7 @@ def find_background(arr, size=50, exclude=None, scale=1, mode="sky"):
         "std": float(std[by, bx]),
         "sky_target": sky_target,
         "stars_in_roi": int(round(float(star_cnt[by, bx]))),
+        "chroma": float(chroma_map[by, bx]) if chroma_map is not None else None,
         "channel_brightness": bright,
         "color_correction": [max_b - b for b in bright],
         "_scores": scores, "_scale": scale,
@@ -375,8 +399,9 @@ def main():
         print("    Left (X): %d   Top (Y): %d   Width: %d   Height: %d"
               % (res["x"], res["y"], res["size"], res["size"]))
         if res["mode"] == "sky":
-            print("    (mode: representative sky — %d star-pixels in ROI; sky level %.6f)"
-                  % (res["stars_in_roi"], res["sky_target"]))
+            chroma = ("; chroma %.2e (0=neutral grey)" % res["chroma"]) if res["chroma"] is not None else ""
+            print("    (mode: representative sky — %d star-pixels in ROI; sky level %.6f%s)"
+                  % (res["stars_in_roi"], res["sky_target"], chroma))
         else:
             print("    (mode: darkest — legacy; may sit on dark nebulosity)")
         print("\n  Background brightness:  mean %.6f  stddev %.6f  score %.5f"
