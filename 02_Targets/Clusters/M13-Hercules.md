@@ -7,7 +7,7 @@ object_type: cluster
 constellation: "Hercules"
 magnitude: "5.8"
 angular_size: "20'"
-total_integration: "TBD"
+total_integration: "L-Pro 2h05m (25×300s) · Quad Band 1h21m (22×220s)"
 sessions:
   - "2024-06-25"
   - "[[2025-03-17-Capture]]"
@@ -18,7 +18,13 @@ tags:
 
 # M13 — Hercules Globular Cluster
 
+### ASI2600MC Pro (2026-07-06 reprocess — 1.75h L-Pro, GlobularCluster-Workflow validation)
+
+![[M13-2026-07-06.jpg]]
+*21 frames (drizzle 2×) via `/process-object`. GraXpert 0.9 → BXT Correct-Only (ecc 0.50→0.33) → SPCC (G2V, 222 src) → BXT Sharpen (0.10, **Adjust Halos 0**) → SXT (Unscreen) → Bill's Stretch on starless + SetiAstro Star Stretch on stars → screen recombine → gentle NXT. First **end-to-end validation** of [[GlobularCluster-Workflow]]. Full log: [[2026-07-06-Processing]].*
+
 ![[M13-Hercules.jpg]]
+*Earlier processing.*
 
 ## Capture History
 
@@ -43,6 +49,12 @@ tags:
 
 ## Processing
 
+### 2026-07-06 reprocess (L-Pro, GlobularCluster-Workflow) — current best
+
+- **21 frames** accepted (culled from 25; `--max-ecc 0.75` + 1 dawn frame dropped), single night 2024-06-25, drizzle 2× (1.55″/px)
+- Full [[GlobularCluster-Workflow]] via `/process-object` — this run **validated** that workflow end-to-end (was previously unproven). Result: `images/M13-2026-07-06.jpg`. See [[2026-07-06-Processing]]
+- Notable findings fed back into the workflow: **BXT Adjust Star Halos 0** (negative rings red giants), SXT leaves **~88% of the core glow in the starless** layer (globular signature), Bill's Stretch 0.10 / Clip 3.0 on starless
+
 ### 2024 single-night (Results, June 24 folder)
 
 - Drizzle 1x, autocropped
@@ -61,7 +73,7 @@ tags:
 - Best globular cluster in the northern sky — 20' angular size, well-resolved at 250mm
 - Late-night target (rises late, best after midnight from Tuntange)
 - Star colors well-resolved: blue-white core, orange/red giants in outer halo
-- Use [[OpenCluster-Workflow]] with [[Optolong-LPro]]
+- Use [[GlobularCluster-Workflow]] with [[Optolong-LPro]] — it's a **globular**, not an open cluster; workflow validated on this data 2026-07-06
 
 ### Observations
 

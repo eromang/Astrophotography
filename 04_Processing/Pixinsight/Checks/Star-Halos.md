@@ -21,6 +21,9 @@ For the brightest unsaturated stars:
 
 - **Halo index** = mean background-subtracted, peak-normalised flux in the annulus **2.5–5× the core HWHM**, where a clean PSF is ~0 and a haloed star plateaus at several percent.
 - **Bright-star p90** of that index drives the **Adjust Star Halos** suggestion. *Why p90, not median:* halos are a **bright-star phenomenon** — most (faint) stars are clean, so the median washes out exactly the stars that cause SXT residuals. (On the M42 master: median **0.008** "clean" but p90 **0.065** — the bright stars are haloed.)
+
+> [!warning] The Adjust-Star-Halos suggestion is **colour-blind** — cross-check star colour
+> `star_halos.py` scores halo *brightness* only; it cannot see that a haloed bright star is a **red/orange giant**. On [[M13-Hercules]] (2026-07-06) it suggested **Adjust Star Halos −0.10**, but a *negative* Adjust value darkens the halo unevenly across channels and left **red rings** around the orange giants. **On any field with bright red/orange giants (globulars, rich star fields), keep Adjust Star Halos ≥ 0** — BXT's PSF correction + a gentle Sharpen Stars already reduced M13's halos **32%** at Adjust 0. Use the suggestion for the *Sharpen Stars* value; treat a negative *Adjust Halos* as "inspect first", not "apply". See [[GlobularCluster-Workflow]] Phase 2.
 - **Median FWHM** (from [[../../scripts/README.md#psf_image.py — offline PSF / FWHM measurement (PixInsight PSFImage equivalent)|psf_image.py]]'s Moffat fit) drives the **Sharpen Stars** suggestion — tight stars want little (more → hard dots / rings), soft stars tolerate more.
 
 ### Suggestion mappings (empirical, M42-calibrated)

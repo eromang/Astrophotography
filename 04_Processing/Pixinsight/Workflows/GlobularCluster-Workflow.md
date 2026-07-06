@@ -13,8 +13,10 @@ Processing workflow for **globular clusters** captured with the [[Optolong-LPro]
 
 > Builds on [[OpenCluster-Workflow]] and reorders the pipeline around the **core glow**. The linear phases (frame selection, drizzle stacking, BXT, SPCC) are shared and referenced rather than duplicated; the globular-specific work is Phases 4–6. For open clusters (Mel 111 class) use [[OpenCluster-Workflow]]; for galaxies/reflection nebulae [[RGB-Workflow]]; for emission nebulae [[QuadBand-OSC-Workflow]].
 
-> [!warning] Proposed — not yet validated on our own data
-> Unlike [[OpenCluster-Workflow]] (validated end-to-end on [[Mel111-Coma]]), this workflow is **synthesised from external sources + the [[Processing Omega Centauri in PixInsight and Lighthouse script|Neven Krčmarek clipping]]**, not from a finished run of our own. Parameters below are **cited starting points**, not proven values. Reachable targets to validate it on: [[M13-Hercules]], [[M5-Rose]], [[M3]]. Refresh each parameter to the realised value after the first real run and remove this banner. Tracked in [[Workflow-Gaps#Globular Cluster Core / Glow Processing — Missing Workflow]].
+> [!success] Validated end-to-end on M13 (2026-07-06)
+> First real run: [[M13-Hercules]] (21×300 s L-Pro, drizzle 2×) via `/process-object` — full log [[2026-07-06-Processing]]. Parameters below marked **✅ realised** are proven on our data; the core-glow HDR machinery (Phase 4.2) was **not needed** for M13's modest unclipped core and remains a cited starting point for brighter/clipped cores. **The realised pipeline was simpler than originally proposed:** GraXpert 0.9 → BXT Correct-Only → SPCC (G2V) → BXT Sharpen → SXT (Unscreen) → **split stretch: Bill's (Linked) on starless + SetiAstro Star Stretch on stars** → screen recombine → gentle NXT — i.e. the split-layer stretch replaced GHS/MAS + HDRMT for a modest set. Still to validate on a **bright/clipped-core** globular ([[M5-Rose]], [[M3]]): the Phase 4.2 HDRMT blend.
+>
+> 🔴 **Key correction from this run:** on fields with bright red/orange giants, keep BXT **Adjust Star Halos ≥ 0** — the originally-cited −0.10/−0.15 produces **red rings** on the red giants (see Phase 2).
 
 > [!tip] Capture-side note (dynamic range)
 > The core-glow problem is partly a *capture* problem. If a globular's core clips even in short subs, consider a **two-exposure set** (e.g. short + long) to HDR-compose later (Ron Brecher's M5 approach). For our standard single-exposure OSC sets, keep individual sub exposure modest so the brightest core stars stay unclipped — the tools below can lift a faint core but cannot recover clipped highlights.
@@ -36,9 +38,11 @@ Processing workflow for **globular clusters** captured with the [[Optolong-LPro]
 
 **Inherit [[OpenCluster-Workflow#Phase 2: Linear Correction & Denoise]]**, with two globular-specific cautions:
 
-- **BlurXTerminator — Correct Only** (§2.1) then **Sharpen** (§2.2). Keep **Sharpen Stars ≤ 0.25** and **Adjust Star Halos −0.10 to −0.15** as in OpenCluster — but inspect the **core** at 1:1 after the sharpen pass: over-sharpening a dense core produces dark inter-star rings and a "gritty" look. Ease Stars to 0.20 if so (BXT is single-shot).
+- **BlurXTerminator — Correct Only** (§2.1) then **Sharpen** (§2.2). ✅ realised on M13: Correct-Only took corner **ecc 0.50 → 0.33** (FWHM uniform ~1.9 px); Sharpen with **Sharpen Stars 0.10** (stars already tight → gentle) took FWHM **1.93 → 1.59 px**.
+  - 🔴 **Adjust Star Halos = 0, NOT negative.** The earlier cited −0.10/−0.15 produced **red rings** around the bright orange giants — negative halo-adjust darkens the halo unevenly across channels and leaves a red rim on genuinely-red stars. At **0.00**, halos still fell **32%** on their own (PSF correction + Sharpen Stars 0.10 do it without ringing). Verify with `star_halos.py --against` — but note it is **colour-blind**: it scores halo *brightness* and will suggest a negative Adjust value even when the haloed stars are red giants. Cross-check star colour first. See [[Star-Halos]].
+  - Still inspect the **core** at 1:1 after the sharpen pass: over-sharpening a dense core produces dark inter-star rings / a "gritty" look. Ease Stars to 0.05 if so (BXT is single-shot). M13 at 0.10 was clean.
 - **Optional deconvolution deringing support** — if you ever run classic Deconvolution instead of BXT, build a **StarMask** first as the Local Deringing Support Image (Ron Brecher's M5 method). With BXT this is unnecessary.
-- **NoiseXTerminator** — light, and **never before BXT**. A globular field is bright and low-noise; a heavy pass erases the faint background galaxies you can pixel-peep between the members.
+- **NoiseXTerminator** — light, and **never before BXT**. A globular field is bright and low-noise; a heavy pass erases the faint background galaxies you can pixel-peep between the members. (Realised: NXT is applied *after* the split, on the starless — see §5.2 — not on the linear stack.)
 
 ---
 
@@ -54,7 +58,14 @@ Processing workflow for **globular clusters** captured with the [[Optolong-LPro]
 
 ## Phase 4: Stretch — Core-Glow Management (the crux)
 
-This is where a globular diverges hardest from every other target. Do **not** use the generic linked `Bills_Stretch` from [[OpenCluster-Workflow#4.1 Bills_Stretch (linked)]] blindly — a globular needs a stretch that (a) preserves member-star colour and (b) protects the core from blowing out.
+This is where a globular diverges hardest from every other target. Do **not** use the generic linked `Bills_Stretch` from [[OpenCluster-Workflow#4.1 Bills_Stretch (linked)]] blindly on the **whole** image — it whitens bright cores. A globular needs a stretch that (a) preserves member-star colour and (b) protects the core from blowing out.
+
+> [!success] Realised on M13 — split-layer stretch (simplest path for a modest, unclipped core)
+> Rather than a single core-managed stretch (GHS/MAS) + HDRMT, M13 was **split first** (Phase 5.1) and each layer stretched with the right tool:
+> - **`starless`** → **Bill's Stretch (Linked) V6, Stretch 0.10 · Clip 3.0 · Curve 1.00** — landed background median **0.101** (target 0.08–0.12), lifted the core glow (0.010→0.336, unclipped), and the Linked form kept SPCC colour. Bill's is safe *here* because the bright member stars are already in the other layer.
+> - **`stars`** → **SetiAstro Star Stretch** (colour-preserving, auto black point) — held M13's core **below clip** (0.017%) so it stays *resolved stars*, not a white disc, and kept member colour (orange giant R/B 1.24, blue star B/R 1.46).
+>
+> This split **replaced §4.1's GHS/Arcsinh/MAS and §4.2's HDRMT** for a 21-frame set whose core never clipped (max ~36.6k ADU at 300 s). Keep §4.1/§4.2 below for a **bright or clipped-core** globular where the single-layer core-glow management still earns its keep — validate them on [[M5-Rose]]/[[M3]].
 
 ### 4.1 Colour-preserving stretch — pick one
 
@@ -82,14 +93,16 @@ A globular **is** its stars, so star/starless separation is **optional** — its
 
 ### 5.1 Star separation — optional, verify the core
 
-- **StarXTerminator** on **linear** (before stretch), **Unscreen OFF → subtraction** (pairs with the screen-blend recombine), Large Overlap as needed. See [[OpenCluster-Workflow#5.1 Star Separation]].
-- ⚠️ **Verify the dense core after the split** — a globular core can be partly hollowed or left as a residual blob. If the core is damaged, **process star-inclusive** (skip separation) and do colour/saturation with masks instead. External runs (M92 mono LRGB) split cleanly, but confirm on OSC drizzle data before committing.
+- **StarXTerminator** with **Generate Star Image ✓**, **Unscreen Stars ✓**, **Large Overlap ✓** — ✅ realised on M13. The Unscreen-ON star image pairs with the **screen** recombine `~(~Starless*~Stars)` (§6.1), verified: `screen(starless, stars) = original` to 2.4e-8, **0 negatives**. Run it on the sharpened image. See [[OpenCluster-Workflow#5.1 Star Separation]].
+- ✅ **Globular signature — ~88% of the core glow stays in `starless`.** SXT removes only *resolved* point sources; M13's dense unresolved core is real diffuse light and correctly remains in starless. So **`starless` is NOT empty** — it's a noise-dominated background *plus* the core glow. Consequence: denoise it (it's mostly noise) and stretch it **gently** (Phase 5.2 / 4). The `stars` layer carries the whole resolved cluster.
+- ⚠️ **Verify the dense core after the split** — it can be partly hollowed or left as a residual blob. On M13 (OSC drizzle) it split cleanly with no dark holes where bright stars were removed. If a future core *is* damaged, **process star-inclusive** (skip separation) and do colour/saturation with masks instead.
 
 ### 5.2 Background & faint galaxies
 
 - **SCNR + inversion trick** (invert → SCNR Green → re-invert) to clear green/magenta background tint. See [[OpenCluster-Workflow#5.2 Starless Background]].
-- **NoiseXTerminator** light (**Iterations 1**) on the background/starless.
-- **Faint background galaxies** — globular fields are peppered with them (the [[Processing Omega Centauri in PixInsight and Lighthouse script|clipping]] pixel-peeps several). Protect them with the **galaxy-protected CurvesTransformation** recipe from [[OpenCluster-Workflow#5.2 Starless Background]] — **keep background median ≈ 0.08–0.12, do NOT clip the black point.**
+- **NoiseXTerminator on `starless`** — ✅ realised on M13: it's noise-dominated (only the core glow is real), so a **full** pass is safe: HF Int 0.80 / HF Col 0.93 / **LF Int 0.55–0.70** (push LF harder than a nebula — no dust/filaments to protect) / LF Col 1.00 / Scale 2 / Iter 1, both separations ON → sky noise **−80%**, core glow untouched. Use `nxt_advisor.py` on the starless for the measured sliders.
+- **Final gentle NXT on the recombine** — ✅ realised: after recombine, one **light, star-safe** pass (HF Int **0.50** / Iter **1**) knocked background grain **−44%** with **zero star loss** (410→411 detected). Preview on a background+faint-star patch; if faint members soften, drop HF Int to 0.3 or star-mask. (Cleaner alternative: NXT the *starless* harder before recombine — no stars to soften.)
+- **Faint background galaxies** — globular fields are peppered with them (the [[Processing Omega Centauri in PixInsight and Lighthouse script|clipping]] pixel-peeps several). Protect them with the **galaxy-protected CurvesTransformation** recipe from [[OpenCluster-Workflow#5.2 Starless Background]] — **keep background median ≈ 0.08–0.12, do NOT clip the black point.** ✅ M13 landed bg **0.10** with the faint galaxies intact (a Bill's Clip of 3.0 left only 0.3% black-clip; raise to 3.2 for zero).
 
 ### 5.3 Star colour (the payoff)
 
@@ -127,7 +140,7 @@ Unlike open clusters (where [[OpenCluster-Workflow#6.2 LocalHistogramEqualizatio
 - **Star separation is optional** — the cluster is stars; only separate to isolate background denoise / star colour. Always verify the core survived.
 - **Core clipping is unrecoverable** — a capture problem, not a processing one (see the capture-side callout). Modest sub exposures beat any core-recovery tool.
 - **Manual BN+CC and the Lighthouse script** (from the source clipping) are noted as *reference/fallback*, not adopted — we stay SPCC-first with our validated icon set, and Lighthouse is Patreon-gated.
-- **Validate + backfill** — first run on [[M13-Hercules]] / [[M5-Rose]] / [[M3]]: replace cited starting points with realised values, add a `> [!success] Validated on …` banner (as OpenCluster has), and resolve the [[Workflow-Gaps#Globular Cluster Core / Glow Processing — Missing Workflow|gap entry]].
+- **Validate + backfill** — ✅ **done for the modest-core path on [[M13-Hercules]]** (2026-07-06): realised values filled in, success banner added. **Still open:** the **bright/clipped-core path** (Phase 4.1 GHS/MAS + Phase 4.2 HDRMT) — validate on [[M5-Rose]] / [[M3]], ideally with a short+long HDR set. Gap entry [[Workflow-Gaps#Globular Cluster Core / Glow Processing — Missing Workflow]] can be narrowed to the HDR-core case.
 
 ## Sources
 
