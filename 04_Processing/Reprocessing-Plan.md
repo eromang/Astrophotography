@@ -15,14 +15,13 @@ Targets with existing data that would benefit from reprocessing with the current
 
 > Promoted from *Not Worth Reprocessing* because three improvements now postdate their last processing: the **BlurX Correct-only → SPCC → Sharpen split** ([[RGB-Workflow]] / [[QuadBand-OSC-Workflow]]), **Multiscale Adaptive Stretch**, and **DBXtract** (clean Ha/OIII without manual crosstalk). Capture inventory verified against the T7 archive 2026-06-28.
 
-### ⭐ Priority A: NGC 7000 — Full reprocess (biggest dataset)
+### ✅ Priority A: NGC 7000 — Full reprocess — **DONE 2026-07-06**
 
 **Effort:** Medium-High | **Gain:** High — 24h of L-Pro under a pre-June-2026 workflow
 
-[[NGC7000-North-America]] — **~24h L-Pro** (8 nights, 2024-07→09, 300s, g100, mostly −10 °C). All 9 prior passes (2025-03 → 2026-04) predate the BlurX/SPCC split and Multiscale Adaptive Stretch. Best ROI of any target.
+[[NGC7000-North-America]] — **✅ reprocessed 2026-07-06** via `/process-object` + full [[RGB-Workflow]]. 143 unique frames (11.9 h, −10 °C only; deduped from a 494-file SFS archive), drizzle 2×, GraXpert → BXT correct → SPCC → BXT sharpen → SXT → linked stretch → masked LHE → curves → PixelMath colour-neutralise → NXT → SetiAstro star stretch → screen recombine. Result `images/NGC7000-2026-07-06.jpg`; full log [[2026-07-05-Processing]].
 
 - **SSD:** `/Volumes/T7/Astrophotography/Objects/Nebuleuses/ASI2600MC-REDCAT51/NGC_7000_North_America_Nebula/2024/`
-- Steps: WBPP (Drizzle 2) → [[RGB-Workflow]] linear with **Correct-only → SPCC → Sharpen** order → **Multiscale Adaptive Stretch** → final.
 - 🟢 **Future HORGB anchor:** L-Pro only today. Once a Quad Band night is added, this becomes the prime [[RGB-Narrowband-Combine-Workflow]] (HORGB) target — natural RGB stars + Ha/OIII boost.
 
 ### Priority B: NGC 2244 Rosette — first proper dual-band process
