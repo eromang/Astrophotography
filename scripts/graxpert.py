@@ -49,6 +49,34 @@ def find_graxpert(explicit=None):
         "GraXpert not found. Install /Applications/GraXpert.app or set GRAXPERT_BIN.")
 
 
+_IMG_EXTS = (".xisf", ".fit", ".fits", ".fts", ".tif", ".tiff")
+
+
+def _strip_img_ext(path):
+    """Strip a trailing *recognised* image extension only.
+
+    Plain os.path.splitext() chops at the last '.', which for filenames like
+    '..._EXPOSURE-300.00s_..._GraXpert_s09' (no real extension) lands inside
+    'EXPOSURE-300.00s' — truncating to '..._EXPOSURE-300' and dropping the
+    per-smoothing '_GraXpert_s09' suffix, so every --sweep value overwrites the
+    same file. Only remove an extension we actually recognise.
+    """
+    root, e = os.path.splitext(path)
+    return root if e.lower() in _IMG_EXTS else path
+
+
+def output_base(input_path, smoothing, output=None):
+    """GraXpert output base path (no extension) for one run — pure, so it is unit-tested.
+
+    Auto-generated names embed the smoothing (`_GraXpert_s09`) so --sweep values never
+    overwrite each other, and dotted stems (`EXPOSURE-300.00s`) survive intact.
+    """
+    if output is None:
+        stem = _strip_img_ext(input_path)
+        output = f"{stem}_GraXpert_s{str(smoothing).replace('.', '')}"
+    return _strip_img_ext(output)                # GraXpert appends the extension itself
+
+
 def run_graxpert(input_path, smoothing, correction="Subtraction", output=None,
                  gpu=None, ai_version="1.0.1", binary=None, log=print):
     """Run background-extraction. Returns (corrected_path, background_path)."""
@@ -56,10 +84,7 @@ def run_graxpert(input_path, smoothing, correction="Subtraction", output=None,
     if not os.path.exists(input_path):
         raise FileNotFoundError(input_path)
     ext = os.path.splitext(input_path)[1] or ".xisf"
-    if output is None:
-        stem = os.path.splitext(input_path)[0]
-        output = f"{stem}_GraXpert_s{str(smoothing).replace('.', '')}"
-    base = os.path.splitext(output)[0]           # GraXpert appends the extension itself
+    base = output_base(input_path, smoothing, output)
     cmd = [binary, "-cli", "-cmd", "background-extraction",
            "-smoothing", str(smoothing), "-correction", correction,
            "-bg", "-ai_version", ai_version, "-output", base]

@@ -116,6 +116,28 @@ def test_find_graxpert_missing_raises():
             os.environ["GRAXPERT_BIN"] = old
 
 
+def test_strip_img_ext_preserves_dotted_stem():
+    # only a recognised extension is stripped; dots inside the stem stay
+    assert G._strip_img_ext("a/b_EXPOSURE-300.00s_autocrop.xisf") == "a/b_EXPOSURE-300.00s_autocrop"
+    assert G._strip_img_ext("a/b_EXPOSURE-300.00s_autocrop_GraXpert_s09") == \
+        "a/b_EXPOSURE-300.00s_autocrop_GraXpert_s09"          # no real ext -> unchanged (the bug)
+    assert G._strip_img_ext("x.FITS") == "x" and G._strip_img_ext("x.tif") == "x"
+    print("  _strip_img_ext: strips known ext, keeps dotted stem/suffix OK")
+
+
+def test_sweep_output_names_unique():
+    # the regression: a dotted filename must yield a DISTINCT base per smoothing,
+    # each retaining its _GraXpert_s.. suffix (was collapsing to ..._EXPOSURE-300)
+    inp = "/tmp/masterLight_BIN-1_6248x4176_EXPOSURE-300.00s_FILTER-LPro_RGB_drizzle_2x_autocrop.xisf"
+    bases = [G.output_base(inp, s) for s in (0.5, 0.7, 0.9)]
+    assert len(set(bases)) == 3, f"sweep bases collided: {bases}"
+    assert all(b.endswith(("_s05", "_s07", "_s09")) for b in bases), bases
+    assert all("drizzle_2x_autocrop" in b for b in bases), "stem truncated: %s" % bases
+    # explicit --output with a real extension is stripped once, cleanly
+    assert G.output_base(inp, 0.9, output="/tmp/out.xisf") == "/tmp/out"
+    print("  output_base: 3 distinct sweep names, stem intact OK")
+
+
 def test_binary_discoverable_if_installed():
     try:
         b = G.find_graxpert()
