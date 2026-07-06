@@ -328,6 +328,10 @@ BN is still fine on **linear** data with a genuinely clean neutral-sky ROI; on s
 - **Protect highlights:** enable only if the brightest cores clip to white (lose colour).
 - ✅ Verify: star cores keep colour (median saturation ~20 %, a spread of blue→orange), background black, clipping < 0.1 %.
 
+**Alternative (recommended) — SetiAstro Star Stretch** (Seti Astro Suite; repo `https://raw.githubusercontent.com/setiastro/pixinsight-updates/main`). Purpose-built for the stars-only image and easier than ArcsinhStretch: in one step it stretches the **linear** stars to non-linear, **boosts star colour**, and **removes any green hue cast** — output is ready to screen-blend. Tune its stretch amount + colour boost on the preview; it handles the black point internally, so you skip the reset-STF / factor / black-point fiddliness above. Note: linear stars are faint (removed *before* the nebula stretch), so a **strong** stretch is normal — with plain ArcsinhStretch this meant factor ~800 + black point ~0.0003; Star Stretch abstracts that away.
+
+> Same objective checks apply to either tool's output: star colour preserved (not white cores), clipping < 0.1 %, background clean-black.
+
 ### 4.3 Star Reintegration
 
 **PixelMath** (screen blend):
