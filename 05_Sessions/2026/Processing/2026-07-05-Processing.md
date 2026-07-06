@@ -13,9 +13,11 @@ tags:
 # 2026-07-05 — Processing Session
 
 Full reprocess of [[NGC7000-North-America]] (L-Pro broadband) via the new `/process-object`
-assistant, following [[RGB-Workflow]]. Linear phase (Phase 2) complete and verified end-to-end with
-the offline tools; Phase 3 (local contrast/curves) + Phase 4 (stars) still pending. Working folder:
-`/Users/ericromang/Desktop/Astro/NGC7000/` (scratch — archive to T7, then delete).
+assistant, following [[RGB-Workflow]]. **Complete** (finished 2026-07-06) — every step verified
+end-to-end with the offline tools. Final image: `02_Targets/Nebulae/images/NGC7000-2026-07-06.jpg`.
+Working folder `/Users/ericromang/Desktop/Astro/NGC7000/` (scratch — archive to T7, then delete).
+
+![[NGC7000-2026-07-06.jpg]]
 
 ## Objects Processed
 
@@ -52,7 +54,13 @@ the offline tools; Phase 3 (local contrast/curves) + Phase 4 (stars) still pendi
 10. **Bill's Stretch (Linked) V6** — Stretch 0.15 · Clip 3.0 · Curve 1.00. No shadow/highlight clipping (min 0.022, max 0.74); **red Hα preserved** (nebula R/G 1.35); linked → SPCC colour intact.
 11. **SCNR** green removal — Average Neutral · Green · **Amount 0.3** (1.0 desaturated the nebula to brown). Result: neutral sky, nebula R/G **1.30**.
 
-*Pending:* LHE local contrast → CurvesTransformation (contrast + saturation) → Phase 4 (ArcsinhStretch on `stars.xisf` + screen-blend recombine) → final NXT/curves.
+12. **LHE** (masked RangeSelection) — Kernel 64, Contrast Limit ~2, Amount ~0.4. Masking mattered: structure +5%, background noise **+0%** (unmasked was +12–16%).
+13. **CurvesTransformation** — soft contrast + saturation (nebula R/G 1.30 → 1.38).
+14. **Colour neutralisation** — the linked stretch + saturation left a uniform **blue-teal** background (B/R 1.27). SCNR couldn't fix it (green-only); BN over-subtracted/darkened on stretched data. Neutralised deterministically with a **PixelMath offset subtraction** (`G−0.017, B−0.033`) → corners B/R & R/G = 1.00, no darkening, nebula red intact (R/G 1.54).
+15. **Final NXT** (2.3.4/AI3, now intensity-dominant: HF Int 0.85 / HF Col 0.90 / LF Int 0.55 / Scale 2 / Iter 2) — noise −24/−28%, structure preserved.
+16. **Star stretch** — **SetiAstro Star Stretch** on the linear `stars.xisf` (colour-preserving; plain ArcsinhStretch needed factor ~800 + BP 0.0003). Median star saturation ~10%, cores clip <0.1%.
+17. **Screen-blend recombine** — `~(~starless * ~stars)` → `recombined.xisf`. Stars sit naturally, no dark halos, nebula intact.
+18. **Export** — `NGC7000-2026-07-06.jpg` (6390×10487); vault copy in `02_Targets/Nebulae/images/`.
 
 #### Result Notes
 
@@ -80,7 +88,12 @@ All from T7 `Templates/Masters/` — see [[Master-Library]].
 **Lessons captured (this session → workflows/tools):**
 - 🔴 **GraXpert strips the astrometric solution** — re-run ImageSolver before SPCC/SPFC/MGC (drizzle re-solve = 1.88 µm). MGC preserves it. → [[RGB-Workflow]] 2.3/2.6, [[QuadBand-OSC-Workflow]] 2.2/2.4.
 - 🔴 **Green cast after a linked stretch → SCNR** (Average Neutral · Green · **0.3–0.5, not 1.0** — full strength browns the Hα), not BackgroundNeutralization. → RGB 3.2 / QuadBand 4.3.
-- **Stretch LINKED after SPCC** to preserve colour; unlinked undoes it. Bill's Stretch (Linked) V6 added as a documented option.
+- **Stretch LINKED after SPCC** to preserve colour; unlinked undoes it. Bill's Stretch (Linked) V6 added as a documented option (Stretch↓ when denoised, Clip↑ to protect wings).
+- 🔴 **Blue/red cast on stretched data → PixelMath offset subtraction, not BN.** BN over-subtracts/darkens + overshoots on stretched frame-fillers (darkened 0.14→0.07, flipped blue→warm). Subtract measured `G−R`, `B−R` in PixelMath instead. → RGB 3.2 / QuadBand 4.3.
+- 🔴 **Apply a process to the IMAGE, not a preview** (drag the ◺ onto it) — cost the most time today (a run of ops that "did nothing"). Session-Context lesson #10.
+- 🔴 **Reset the STF before any permanent stretch** — previews combine with the STF, so a leftover STF made the ArcsinhStretch too weak (stars invisible in the recombine). → RGB 3.1/4.2.
+- **LHE: mask the background even on frame-fillers** — unmasked amplified background noise +12–16% for +7% structure; masked = +0% noise. → LHE-Reference.
+- **Stars → ArcsinhStretch / SetiAstro Star Stretch, not Bill's** (Bill's whitens cores; its background-target unfits a near-black star image). SetiAstro Star Stretch (colour-preserving, auto black point) is the easiest. → RGB 4.2.
 - **T7 data hygiene:** the SFS archive had 494 files / **173 unique** (multiple reprocess rounds) — always dedup by exposure timestamp before culling.
 
 **Tool deliverables this session** (all committed): `/process-object` command + `cull.py` ([[Frame-Culling]]); `graxpert.py` headless + QA gate ([[GraXpert-Auto]]); `find_background` hardened three ways (avoid dark nebula, stars, and colour/nebulosity — chroma-neutral sky) + `.png`-extension fix; `nxt_advisor.py` output relabelled to the exact NXT 2.3.4/AI3 UI fields; `WBPP_SETUP_TEMPLATE.md`; workflow updates above.

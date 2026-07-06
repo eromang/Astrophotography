@@ -20,6 +20,11 @@ tags:
 
 # NGC 7000 — North America Nebula
 
+### ASI2600MC Pro (2026-07-06 reprocess — 11.9h L-Pro, full RGB-Workflow)
+
+![[NGC7000-2026-07-06.jpg]]
+*Latest & deepest-QA pass — 143 frames (drizzle 2×) via `/process-object`. GraXpert → BXT correct → SPCC → BXT sharpen → SXT → linked stretch → masked LHE → curves → PixelMath colour-neutralise → NXT → SetiAstro star stretch → screen recombine. Full log: [[2026-07-05-Processing]].*
+
 ### ASI2600MC Pro (2026 reprocessing, 16.4h integration)
 
 ![[NGC7000-2026-Results10.jpg]]
@@ -55,7 +60,8 @@ tags:
 - `Results1/master/NGC7000-202408-RGB.jpg` — early processing
 - `Results8/master/NGC7000.jpg` — previous best, Drizzle 2x, starless/stars separation
 - `Results9/` — GraXpert gradient experiment
-- `Results10/NGC7000-2026-Results10.jpg` — **latest (2026-04-01)**, PI 1.9.3, SPFC+MGC gradient removal, 197 frames (16.4h, -10°C only), Drizzle 2x. See [[2026-04-01-Processing]]
+- `Results10/NGC7000-2026-Results10.jpg` — 2026-04-01, PI 1.9.3, SPFC+MGC gradient removal, 197 frames (16.4h, -10°C only), Drizzle 2x. See [[2026-04-01-Processing]]
+- `images/NGC7000-2026-07-06.jpg` — **latest (2026-07-06)**, PI 1.9.4, full [[RGB-Workflow]] via `/process-object`; 143 unique frames (11.9h, -10°C only, deduped from the SFS archive), drizzle 2×, GraXpert 0.9 → BXT → SPCC → SXT → SetiAstro star stretch. See [[2026-07-05-Processing]]
 
 **Data location:** `/Volumes/T7/Astrophotography/Objects/Nebuleuses/ASI2600MC-REDCAT51/NGC_7000_North_America_Nebula/`
 
