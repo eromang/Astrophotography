@@ -250,6 +250,8 @@ Run the stretch on the **starless** image (stars are stretched separately in Pha
 
 > 🟢 **Stretch LINKED, not unlinked.** You've done SPCC (colour is calibrated), so use a **linked** stretch — one transfer function across R/G/B — to preserve the calibrated colour. An **unlinked** stretch re-balances each channel to its own histogram and **undoes SPCC** (drags the real red Hα toward grey). Applies to all three options below. If a residual cast remains after a linked stretch, fix it with **SCNR** (green) or **BackgroundNeutralization** (red/blue) — see 3.2 — not by going unlinked.
 
+> ⚙️ **Reset the STF before applying any permanent stretch.** The stretch tools' real-time previews show the result *combined with the current STF*, so a leftover STF makes you mis-judge and under/over-shoot the real applied stretch. Reset the STF (⟲) so the preview equals what gets applied. (Same gotcha bites ArcsinhStretch on the stars — see 4.2.)
+
 Three options:
 
 **Option A: Multiscale Adaptive Stretch** (modern, recommended)
@@ -318,9 +320,13 @@ BN is still fine on **linear** data with a genuinely clean neutral-sky ROI; on s
 
 ### 4.2 Star Stretch
 
-**ArcsinhStretch** on the star image from step 2.9
-- Protect highlights: enabled
-- Test stretch factor — stars should look natural
+**ArcsinhStretch** on the star image from step 2.9 — it preserves **star colour** (blue/red cores stay coloured), unlike an MTF/histogram stretch which whitens bright cores. (Bill's Stretch is the *wrong* tool here — it whitens cores and its "target background" logic doesn't fit a near-black star image.)
+
+- 🔴 **Reset the STF first, THEN stretch.** ArcsinhStretch's real-time preview shows the stretch **combined with the current STF** — with a heavy STF on, the preview looks over-stretched, so you dial the factor *down* and the actual applied stretch ends up too weak (stars too dim → invisible in the recombine). Reset the STF (⟲) so the preview reflects the **true** applied result. *(Applies to any permanent stretch — see 3.1.)*
+- **Black point:** click **Estimate Black Point** (≈ background median + 3σ — for a clean SXT subtraction that's ~0.0003) so the empty background stays **black**; verify with the "Highlight values clipped to zero" overlay (it should flag the background, not the star wings). Deterministic estimate: `python3 scripts/find_background.py <stars.xisf> --json` → median + 3·MAD.
+- **Stretch factor:** taste — sets how prominent the stars are. ~10 = bright stars only; ~20–30 for a fuller field (or apply a low factor 2–3× — gentle passes hold colour). Judge on the **STF-reset** preview; stop before bright cores bloat or clip white.
+- **Protect highlights:** enable only if the brightest cores clip to white (lose colour).
+- ✅ Verify: star cores keep colour (median saturation ~20 %, a spread of blue→orange), background black, clipping < 0.1 %.
 
 ### 4.3 Star Reintegration
 
