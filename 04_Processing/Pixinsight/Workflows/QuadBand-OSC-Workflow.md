@@ -416,8 +416,9 @@ Skip channel extraction entirely. Simply stretch and color-balance manually with
 **Green cast → SCNR, not BN.** After a linked stretch a frame-filling nebula shows a faint **green** background — green isn't a real astronomical colour (even OIII reads teal/cyan). Remove it with **SCNR**, which works globally with **no reference ROI** (BN needs a clean neutral sky that barely exists on nebula-filling frames).
 - **SCNR · Average Neutral · Green · Amount 0.3–0.5** — ⚠️ **not 1.0**. Full strength **desaturates a red Hα nebula to muddy brown** (NGC 7000 2026-07-05: amount 1.0 dropped the bright nebula R/G 1.35 → 1.18 = brown; **0.3 kept it at 1.30**). Preview and confirm the nebula keeps its R/G. (For a pure HOO palette, SCNR also tames green/magenta star fringing — see 3.3.)
 
-**BackgroundNeutralization** — for **red/blue** casts, or with a genuinely clean neutral-sky ROI.
-- Select a preview on a dark area **free of nebulosity** — the chroma-neutral true-sky patch (`python3 scripts/find_background.py --size 128`, [[Find-Background]]); if no truly neutral patch exists, prefer SCNR above.
+**Blue / red cast → PixelMath offset subtraction (deterministic), not BN.** ⚠️ **BackgroundNeutralization is unreliable on stretched, frame-filling data** — it over-subtracts (darkens) and can overshoot past neutral. Instead, read the dark-background per-channel medians (`find_background --json` or Statistics on a dark corner) and subtract the excess in **PixelMath**: `R: $T[0]` · `G: $T[1]-(G−R)` · `B: $T[2]-(B−R)` (Rescale off, Truncate on) → neutral background, no darkening. Full method + worked example: [[RGB-Workflow#3.2 Background Neutralization / Green Removal]]. BN is fine on **linear** data with a clean neutral-sky ROI.
+
+> 🔴 **Apply the process to the IMAGE, not a preview** — drag the process's blue ◺ (New Instance) triangle directly onto the main image, or the saved image is unchanged (the #1 "the operation did nothing" cause).
 
 **ScreenTransferFunction** — verify background is neutral.
 

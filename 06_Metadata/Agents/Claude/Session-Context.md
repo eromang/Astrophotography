@@ -89,7 +89,9 @@ External SSD: `/Volumes/T7/Astrophotography/`
 6. **GraXpert strips the astrometric solution** — its exported XISF drops the `WCS`/`Astrometric` properties (only RA/Dec/scale hints survive). **Re-run ImageSolver before SPCC/SPFC/MGC** (drizzle-2× re-solve pixel size = **1.88 µm**). MGC (Option B) preserves the solution; GraXpert does not. `graxpert.py` automates GraXpert headless + `gradient_check` QA.
 7. **Green cast after a linked stretch → SCNR**, not BN — Average Neutral · Green · **Amount 0.3–0.5 (NOT 1.0**, which desaturates red Hα to muddy brown). Green isn't a real astro colour and SCNR needs no ROI. (RGB 3.2 / QuadBand 4.3.)
 8. **Stretch LINKED after SPCC** to preserve the calibrated colour; **unlinked** re-balances each channel and undoes SPCC. Bill's Stretch **(Linked) V6** is the colour-preserving option (Stretch↓ for denoised, Clip↑ to protect faint wings).
-9. **`find_background` sky mode** (default) targets *true sky* and rejects **dark nebula, stars, and colour (chroma)** — shrink `--size` until it reports `stars_in_roi 0`; `--darkest` for the legacy lowest-point behaviour.
+9. **`find_background` sky mode** (default) targets *true sky* and rejects **dark nebula, stars, and colour (chroma)** — shrink `--size` until it reports `stars_in_roi 0`; `--darkest` for the legacy lowest-point behaviour. (Chroma mode is the **wrong** ROI picker for BackgroundNeutralization — it finds the *least*-coloured patch; BN needs a *representative* one.)
+10. 🔴 **Apply a process to the IMAGE, not a preview.** If a preview tab is the active view when you Execute, the process only affects that preview and the **saved image is unchanged** — the #1 cause of "the operation did nothing". Drag the process's blue ◺ (New Instance) triangle directly onto the main image.
+11. **BackgroundNeutralization overshoots/darkens on stretched frame-fillers.** Neutralise a **green** cast with SCNR (0.3–0.5), a **blue/red** cast with a **PixelMath offset subtraction** (`G−(G−R)`, `B−(B−R)` from the measured dark-background medians) — deterministic, no darkening. See [[RGB-Workflow]] 3.2 / [[QuadBand-OSC-Workflow]] 4.3.
 
 ---
 

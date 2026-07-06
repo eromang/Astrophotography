@@ -279,8 +279,17 @@ A single-expression PixelMath MTF stretch computed from the **combined** channel
 **Green cast → SCNR, not BN.** After a linked stretch a frame-filling nebula often shows a faint **green** background. Green is not a real astronomical colour (even OIII reads teal/cyan), so remove it with **SCNR** — it works globally with **no reference ROI**, which is exactly why it beats BN on nebula-filling frames where there's no clean neutral sky to anchor BN on.
 - **SCNR · Average Neutral · Green · Amount 0.3–0.5** — ⚠️ **not 1.0**. Full strength **desaturates a red Hα nebula to muddy brown** (NGC 7000 2026-07-05: amount 1.0 dropped the bright nebula R/G 1.35 → 1.18 = brown; **0.3 kept it at 1.30** with a neutral background). Preview and confirm the bright nebula keeps its R/G; SCNR leaves saturated reds alone (their green is already below (R+B)/2) and only trims the low-signal background green.
 
-**BN** (BackgroundNeutralization) — for **red/blue** casts, or when you have a genuinely clean neutral-sky ROI.
-- Needs a dark, star-free, **nebula-free** reference. On frame-filling fields pick the **chroma-neutral true-sky** patch (`python3 scripts/find_background.py --size 128`, [[Find-Background]]) — not a region with faint nebulosity, or you neutralise real signal. If no truly neutral patch exists, prefer SCNR above.
+**Blue / red cast → PixelMath offset subtraction (deterministic), not BN.** SCNR only removes green; a blue or red background cast needs a channel-balance fix. **⚠️ BackgroundNeutralization is unreliable on stretched, frame-filling data** — it over-subtracts (darkens the background) and can overshoot *past* neutral, and `find_background`'s chroma mode is the **wrong** ROI picker for it (it hunts the *least*-coloured patch; BN needs a *representative* background carrying the cast). NGC 7000 2026-07-05: BN darkened the background 0.14 → 0.07 and flipped blue → warm.
+
+Instead, subtract the measured per-channel background excess directly:
+1. Read the dark-background medians per channel (`python3 scripts/find_background.py <img> --json`, or a Statistics readout on a dark corner) → R, G, B.
+2. New **PixelMath**, uncheck "Use a single RGB/K expression":
+   - `R: $T[0]`   ·   `G: $T[1] - (G−R)`   ·   `B: $T[2] - (B−R)`   (Rescale off, Truncate on)
+3. Background lands at exactly R=G=B **without darkening or overshoot**. NGC 7000: `G−0.017, B−0.033` → all corners B/R & R/G = 1.00, no clipping, nebula red preserved (R/G 1.54).
+
+BN is still fine on **linear** data with a genuinely clean neutral-sky ROI; on stretched frame-fillers, prefer PixelMath (blue/red) or SCNR (green).
+
+> 🔴 **Apply the process to the IMAGE, not a preview.** If a preview tab is the active view when you Execute, the process only touches that preview and the saved image is unchanged — the #1 cause of "the operation did nothing". **Drag the process's blue ◺ (New Instance) triangle directly onto the main image**, then Save.
 
 **ScreenTransferFunction** — verify background is neutral.
 
