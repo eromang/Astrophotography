@@ -91,23 +91,37 @@ Judge LHE **by eye on real-time previews** — the metric is "did structure pop 
 
 ---
 
-## Masking
+## Masking (RangeSelection) — do this even on frame-filling targets
 
-**Always consider masking the background** to prevent LHE from making it blotchy.
+**Mask the background — it is NOT optional**, even on a frame-filler like NGC 7000. An unmasked LHE amplifies the faint-background noise about as much as it enhances structure. Measured on the NGC 7000 starless (2026-07-06):
 
-### When to mask:
-- Image has significant dark background around the target
-- Background is smooth and you want to keep it that way
+| | structure (Cygnus Wall) | background noise |
+|---|---|---|
+| **unmasked** | +7 % | **+12–16 %** ❌ |
+| **masked** | +5 % | **+0 %** ✅ |
 
-### When masking is optional:
-- Target fills most of the frame (e.g., NGC 7000)
-- You want to bring out faint nebulosity hiding in the background
+The mask froze the background completely for near-identical structure gain — always worth the few minutes.
 
-### How to create the mask:
-1. Use **RangeSelection** tool
-2. Adjust lower limit until the mask covers only the target (nebula/galaxy)
-3. Add fuzziness for soft edges
-4. Apply the mask to the image before running LHE
+### 1. Work from the pre-LHE image
+Undo the LHE (Ctrl/Cmd+Z or roll back ProcessHistory) or reopen the pre-LHE file — the mask goes on the **un-LHE'd** image.
+
+### 2. Build the RangeSelection mask
+1. **Process → MaskGeneration → RangeSelection**; enable its **real-time preview** (white = will be affected by LHE, black = protected).
+2. **Lower Limit** — the key slider: raise it until the **dark/empty background goes black** while the **nebula + dust stays white**. On a stretched image whose background sits ~0.14, start Lower Limit ≈ **0.15–0.20** and tune.
+3. **Upper Limit** 1.0; **Smoothness / Fuzziness** **0.1–0.2** for soft edges (no hard transition line).
+4. **Execute** → grayscale mask. Sanity-check: nebula solidly white, background solidly black, a soft transition band between (≈10 % of pixels is healthy).
+
+### 3. Apply + check polarity
+5. Make the pre-LHE image active; drag the mask's tab onto its **left edge** (or **Image → Masks → Select Mask**).
+6. 🔴 **Red overlay = PROTECTED.** You want **red on the dark background**, nebula clear. If reversed (red on the nebula), **Image → Masks → Invert Mask**.
+
+### 4. Run LHE, then remove the mask
+7. Apply **LHE** (Kernel 64, Contrast Limit 1.7–2.0, **Amount ~0.4**) — it now only touches the nebula.
+8. **Image → Masks → Remove Mask**, then save.
+
+> **Tip:** a tight mask also protects the dark **dust lanes inside** the nebula (they stay black), so their edges won't sharpen. If you want them enhanced too, lower the Lower Limit until those mid-tone lanes become grey (partially exposed).
+
+> **Simpler alternative:** duplicate the image, apply a gentle STF→HistogramTransformation stretch to the copy, and use that as a **luminance mask** (bright nebula = white). Same effect, no RangeSelection tuning.
 
 ---
 
