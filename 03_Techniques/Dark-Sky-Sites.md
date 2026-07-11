@@ -410,37 +410,11 @@ Linear interpolation between points. **Practical implication:** SE-rising low ta
 
 *Horizon silhouette panorama (standing-on-balcony view): az on x-axis, altitude on y-axis. Orange line = obstruction floor, brown fill = buildings/trees, dark walls = blocked regions outside the 120°–302° window. Reference stars plotted at their 2026-04-18 21:59 CEST positions (the Stellarium AR verification snapshot).*
 
-#### Balcony geometry & high-altitude ceiling (overhang)
+#### Balcony geometry — terrace open above (no ceiling)
 
-The horizon profile above is the **floor** (low-altitude obstructions). The balcony is a **recessed terrace** — the terrace of the floor above forms a slab **overhang**, which imposes an *upper* altitude limit (a **ceiling**) toward the south that the floor profile does not capture. Both together define the true sky window.
+The imaging terrace is **open to the sky above** — there is no overhang, upper slab, or roof eave over the rig position. The **only** altitude constraint is the low-horizon **floor** (the AR-verified az 120–302° profile above); there is no high-altitude ceiling and no tripod-setback dependence.
 
-**Source:** architect plans (Constantin Karathanassis / Stugalux Invest S.A., orig. 2017-11-16, EX006), *Immeuble à Appartements, 16 Rue de Luxembourg, L-7480 Tuntange, N° cadastrale 686/3110*. Documented 2026-07-10.
-
-| Parameter | Value | Source |
-|---|---|---|
-| Apartment | **LOT 030** — corner (end) unit of Bâtiment A, 1st floor (Étage 1) | floor plan `04_Etage 1 BAT A et B` |
-| Terrace area / perimeter | 13,24 m² / 17,11 m | floor plan |
-| Terrace footprint (rect. approx.) | **≈ 6,5 m wide × 2,0 m deep** | derived (width matches 6,46 m living-room span) |
-| Floor-to-floor (Étage 1 → Comble) | **2,97 m** (Étage 1 +3,37 m → Comble +6,34 m, BAT A; identical 2,97 m on BAT B) | both cross-sections |
-| Clearance under overhang slab (h) | **≈ 2,7 m** (2,97 − ~0,25 m slab; consistent with 2,58 m interior ceiling) | derived |
-| Facing | **S–SW** (≈ consistent with AR-verified az window; the AR calibration is authoritative over a compass-read) | compass rose + AR profile |
-| Corner benefit | Building mass on **one side only** → terrace-open sweep not pinched by neighbours | floor plan |
-
-**Overhang ceiling** = max unobstructed southern altitude as a function of tripod setback `d` from the outer railing. Computed from the **telescope aperture** (RedCat on tripod ≈ **1,1 m** above the terrace floor), so effective aperture→slab height = 2,7 − 1,1 = **1,6 m**:
-
-`ceiling(d) = arctan(1,6 / d)`
-
-| Tripod position (d from railing) | Max southern altitude |
-|---|---|
-| At the railing (d → 0) | ~90° (unobstructed) |
-| 0,5 m inside | **~73°** |
-| 1,0 m inside (mid-terrace) | **~58°** |
-| At the wall (d ≈ 2,0 m) | **~39°** |
-
-**Practical implication:**
-- **Low-to-mid south transits** (M16/M17 ~26°, most emission nebulae): clear from anywhere on the terrace.
-- **Near-zenith / high-south** (NGC 7000 at 84°, IC 1396, Cygnus at summer meridian): the rig must be pushed **almost to the railing edge**, otherwise the upper terrace slab clips them. Mid-terrace placement caps the south view at ~58°.
-- This ceiling is **not** modelled in the `session-plan` horizon profile (which is floor-only); keep it in mind when a plan puts a target above ~60° in the south. Note the pairing: the known "az 135° floor is optimistic (~20–22°, not 15°)" caveat corrects the *floor*; this overhang is the complementary *ceiling* caveat.
+> A 2026-07-10 revision modelled a slab overhang inferred from the architect plans (stacked balconies on the façade). **Corrected 2026-07-11:** the drawings were misread — the terrace is not recessed. No ceiling applies.
 
 **Why it's the default preset despite Bortle 4 / SQM 20.59:** the access advantage (zero drive, mains power, no scouting, weather-flexible) is so large that for the **70%+ of nights** when the target transits through the constrained S-window, the balcony beats every portable site on a total-clear-time basis. Portable sites only win when (a) the target needs N/E/W/zenith access the balcony cannot reach, (b) the target is faint enough to need ×1.4+ SNR gain, or (c) there's a multi-night dark-sky trip already planned. See the [[#Practical Decision Tree|decision tree]] for the full logic.
 
