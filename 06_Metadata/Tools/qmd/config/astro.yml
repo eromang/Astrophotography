@@ -1,0 +1,91 @@
+# QMD collections — vault Astrophotographie
+#
+# Pourquoi ce fichier existe (2026-07-31) : le vault astro n'avait AUCUNE
+# collection. Ses compétences vault-search / related-notes / recall(topic) sont
+# des copies qui interrogent l'index par défaut — lequel est intégralement
+# enraciné dans le vault cyber Local1 (13 collections, zéro chemin astro). Une
+# recherche depuis astro n'échouait donc pas : elle répondait avec les notes de
+# Local1. Elle mentait, et c'était une fuite inter-domaines au regard de la
+# séparation des rôles cmux.
+#
+# Sélection : `qmd --index astro …`. Le SKILL.md de chaque compétence doit
+# l'imposer explicitement, comme le fait le vault personnel avec `--index
+# personal`. Sans le drapeau, on retombe sur l'index par défaut.
+#
+# Granularité fine, à l'image de personal.yml et à l'inverse du vault cyber :
+# avec ~200 documents, un sujet EST une collection et `-c targets` est un scope
+# précis, pas une erreur d'arrondi.
+#
+# `context:` n'est pas décoratif — QMD le passe à l'expansion de requête et
+# l'affiche avec les résultats. Une collection sans contexte est handicapée au
+# moment du rappel.
+#
+# Blurbs affinés par l'agent astro le 2026-07-31, contenu réel vérifié fichier
+# par fichier. Corrections notables sur la première passe : `targets` annonçait
+# des coordonnées qu'aucune fiche ne porte (aucune n'a de champ RA/Dec) et
+# omettait les comètes ; `techniques` décrivait la collection par ses notes les
+# plus mineures en manquant toutes les vues de données et les règles
+# opérationnelles, qui sont sa raison d'être ; `sessions` annonçait des cartes
+# de champ qui sont des PNG, donc non indexées par `**/*.md`.
+
+collections:
+  equipment:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/01_Equipment
+    pattern: "**/*.md"
+    context:
+      "/": "Une fiche par pièce de matériel, avec caractéristiques et retour d'usage réel. Caméras (ASI2600MC Pro refroidie, plus les boîtiers Nikon D5300 et Fuji X-T20 hérités), optiques (RedCat 51, NexStar 90SLT), monture iOptron CEM26, guidage (ASI385MC sur UniGuide 32mm), autofocus ZWO EAF, filtres (Antlia Quad Band, Optolong L-Pro et L-eNhance, Omegon OIII, filtre lunaire). Les deux tiers du dossier sont des accessoires : alimentation Jackery et 12 V, trépied, résistance chauffante anti-buée, pare-buée, adaptateurs M48/T2, masque de Bahtinov, patins anti-vibration. Piège de routage : les logiciels et le contrôleur sont classés ici sous Accessories — ASIAIR, ASIStudio, Stellarium, GraXpert — et non dans les techniques."
+
+  targets:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/02_Targets
+    pattern: "**/*.md"
+    context:
+      "/": "Une fiche par objet, rangée par type. Nébuleuses (M42 Orion, NGC 7000 North America, IC 5070 Pelican, les deux Dentelles du Cygne NGC 6960 et NGC 6992, IC 434 Horsehead, M16 Eagle, M17 Omega, NGC 2244 Rosette, M27 Dumbbell, NGC 1499 California, IC 443 Jellyfish, Sh2-240) ; amas (M13 Hercule, M44 Beehive, M3, M5, M35, M67, Mel 111 Coma, NGC 2264 Cone, NGC 2175 Monkey, NGC 6910) ; galaxies (M31 Andromède, M33 Triangle, M51 Whirlpool, M86, NGC 4435, NGC 5746) ; et comètes (C/2022 E3 ZTF, C/2023 A3 Tsuchinshan-ATLAS). Le frontmatter porte désignation, nom commun, constellation, magnitude, taille angulaire, intégration totale cumulée et la liste des sessions — pas de coordonnées RA/Dec. Le corps contient les images produites et les réglages retenus."
+
+  techniques:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/03_Techniques
+    pattern: "**/*.md"
+    context:
+      "/": "Le cœur analytique du vault, bien plus large que « techniques » ne le laisse croire. Trois familles. (1) Vues de données vivantes, alimentées par le frontmatter des sessions : Integration-Budget (heures cumulées par cible et par filtre, quelles cibles manquent de pose), Campaign-Timeline (historique des campagnes), FOV-Atlas (est-ce que tel objet entre dans le champ du RedCat 51), Seasonal-Calendar (quoi imager ce mois-ci). (2) Règles opérationnelles payées par de vraies erreurs : Capture-Planning-Rules (à lire avant tout plan de session), Dark-Sky-Sites (profil d'horizon du balcon, azimut 120-302°, site de Tuntange en Bortle 4), Mount-Diagnostics (CEM26, logger INDI, MacBot), ASIAIR-Network-Protocol, ASIAIR-Workflow, EAF-Workflow. (3) Théorie optique et signal : échantillonnage, binning, SNR, impact du RMS de guidage, types de poses, appariement du système de guidage. C'est ici que se trouvent les réponses aux questions « combien d'heures ai-je sur X », « est-ce que X est atteignable depuis le balcon », « quelles règles avant de planifier une nuit »."
+
+  processing:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/04_Processing
+    pattern: "**/*.md"
+    context:
+      "/": "Post-traitement, presque entièrement PixInsight, sur quatre étages. Workflows complets par type d'objet : RGB, QuadBand-OSC (duo-bande sur capteur couleur), amas ouverts, amas globulaires. Sub-Workflows réutilisables : HDR, combinaison RGB et bande étroite. References par module PixInsight : WBPP, DBE, MGC, CurvesTransformation, LHE, Star Console, liste des modules. Checks, qui sont des portes de contrôle qualité et non des tutoriels : culling des poses, contrôle de gradient, halos d'étoiles, GraXpert automatisé, conseiller NoiseXTerminator, revue d'icônes, recherche de fond de ciel, lacunes de workflow. S'y ajoutent la bibliothèque de masters de calibration, la stratégie de calibration et un plan de retraitement. Point d'entrée : 00_Processing-Index."
+
+  sessions:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/05_Sessions
+    pattern: "**/*.md"
+    context:
+      "/": "Journal daté de l'activité réelle, classé par année puis par type. Capture : une note par nuit, avec lieu, matériel, phase et illumination de la Lune, crépuscules, météo et seeing, cibles, poses acceptées et rejetées, plus le bloc `integrations:` qui alimente Integration-Budget et Campaign-Timeline. Processing : une note par run de traitement, avec le logiciel et les cibles traitées. Campaigns : agrégats multi-nuits sur une même cible. Templates : gabarits de notes de session. Les nuits annulées ou NOGO y figurent aussi, avec leur raison — c'est la source de vérité factuelle sur ce qui a été imagé et sur ce qui ne l'a pas été. Les cartes de champ du dossier Finder-Charts sont des PNG et ne sont donc pas indexées ici. À ne pas confondre avec les transcripts d'agent de la collection `transcripts`."
+
+  reference:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography
+    pattern: "*.md"
+    context:
+      "/": "Les quatre fichiers de la racine du vault, rien d'autre. README, CLAUDE.md (conventions du vault, taxonomie de tags, contrats de frontmatter des notes de session), et deux tutoriels PixInsight importés de sources tierces : palette Hubble en OSC double bande étroite — écrit pour des filtres L-Synergy et L-Extreme qui ne sont pas ceux du setup — et traitement d'Omega Centauri. Ces deux tutoriels sont de la documentation externe, pas la pratique maison : les workflows qui font foi sont dans la collection `processing`."
+
+  plans:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/docs
+    pattern: "**/*.md"
+    context:
+      "/": "Quatre documents de conception produits par la méthode superpowers en mars 2026 : une spec puis un plan d'implémentation pour l'amélioration du workflow QuadBand-OSC, une spec puis un plan pour le workflow HDR. Ce sont des artefacts de projet — intention, alternatives écartées, découpage en étapes — et non la procédure qui fait foi, laquelle vit dans la collection `processing`. À consulter pour retrouver le « pourquoi » d'un choix de traitement, pas le « comment »."
+
+  # Transcripts d'agent : hors scope par défaut, comme la collection `sessions`
+  # du vault cyber. Ce sont des échanges de travail, pas de la connaissance —
+  # ils diluent le rappel s'ils arrivent non sollicités. Le dossier est de plus
+  # gitignoré, donc non versionné : indexé pour être retrouvable, pas pour
+  # remonter dans une recherche thématique ordinaire.
+  transcripts:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography/06_Metadata/Agents/Claude/Claude-Sessions
+    pattern: "**/*.md"
+    includeByDefault: false
+    context:
+      "/": "Transcripts des sessions Claude Code menées dans le vault astro, exportés en markdown daté. Historique de travail — décisions, mises au point d'outillage, diagnostics — et non de la connaissance astronomique consolidée. Dossier gitignoré, donc non versionné. Exclu du scope par défaut à dessein : n'y aller qu'avec `-c transcripts`, typiquement pour retrouver quand et pourquoi une décision a été prise."
+
+global_context: "If you see a relevant [[WikiWord]], you can search for that WikiWord to get more context."
+
+models:
+  embed: hf:ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf
+  generate: hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf
+  rerank: hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf
