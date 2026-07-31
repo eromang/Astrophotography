@@ -111,10 +111,12 @@ Not slash commands — invoked directly from the shell. Run from repo root.
 
 ### Available Skills
 
-Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project scope through `.claude/skills`, a symlink to that directory — same wiring as `.claude/commands`. Verified 2026-07-31: `obsidian-markdown`, `recall`, `related-notes`, `sync-claude-sessions` and `vault-search` all resolve and appear in the session's skill list. If one stops appearing, check that symlink first — the skills are not declared anywhere else.
+Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project scope through `.claude/skills/` — a real directory holding **one symlink per skill**, unlike `.claude/commands`, which is a single symlink to its whole directory. Verified 2026-07-31: `obsidian-markdown`, `recall`, `related-notes`, `sync-claude-sessions` and `vault-search` all resolve and appear in the session's skill list. If one stops appearing, check its symlink first — the skills are not declared anywhere else. Adding a skill means adding both the directory and its symlink.
 
-> [!warning] `vault-search` and `recall` topic mode have no index for this vault
-> Both query QMD, whose collections are all rooted in another vault — none point here. A topic query from this vault returns *that* vault's notes, not astro ones. `recall` temporal mode reads Claude Code's JSONL directly and is unaffected.
+> [!warning] QMD searches must carry `--index astro`
+> This vault has its own QMD index. Without the flag, `qmd` uses the default index, which is rooted entirely in another vault — a search does not fail, it answers with that vault's notes. `vault-search`, `related-notes` and `recall` all carry the flag in every command; keep it there.
+>
+> Config: `~/.config/qmd/astro.yml`, versioned copy in `06_Metadata/Tools/qmd/config/`. Seven collections in default scope (`equipment`, `targets`, `techniques`, `processing`, `sessions`, `reference`, `plans`); `transcripts` and `instructions` are opt-in via `-c`. With ~210 documents, an unscoped query can miss a note it names — pass `-c` when the target collection is obvious.
 
 ### Data Views & Atlases
 

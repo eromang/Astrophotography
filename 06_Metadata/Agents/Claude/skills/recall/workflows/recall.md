@@ -109,7 +109,7 @@ If the results don't carry enough signal for a clear One Thing, skip it and ask
 No results found for "QUERY". Try:
 - Different search terms
 - A specific collection: -c equipment | targets | techniques | processing | sessions | reference | plans
-- The opt-in transcripts collection: -c transcripts
+- The opt-in collections: -c transcripts (session exports), -c instructions (vault CLAUDE.md)
 ```
 
 ## Notes

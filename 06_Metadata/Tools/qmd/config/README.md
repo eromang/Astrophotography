@@ -40,8 +40,23 @@ and why it must stay there.
 ## Collections
 
 Seven in default scope — `equipment`, `targets`, `techniques`, `processing`,
-`sessions`, `reference`, `plans` — plus `transcripts`, which is `includeByDefault:
-false` and reachable only with `-c transcripts`.
+`sessions`, `reference`, `plans` — plus two that are `includeByDefault: false` and
+reachable only with `-c`: `transcripts` (session exports) and `instructions` (the
+vault's own CLAUDE.md files).
+
+`instructions` exists because the CLAUDE.md files were beating real content in
+default scope. Measured 2026-07-31 on *"règles avant de planifier une nuit"*:
+
+| | Before | After |
+|---|---|---|
+| 1 | `reference/CLAUDE.md` — 0.88 | `techniques/Dark-Sky-Sites.md` — 0.50 |
+| 2 | `sessions/CLAUDE.md` — 0.56 | `techniques/Capture-Planning-Rules.md` — 0.41 |
+| 3 | `techniques/Capture-Planning-Rules.md` — 0.43 | `sessions/…/2026-05-25-Capture.md` — 0.39 |
+
+They are ignored in `reference` and `sessions` and held in `instructions` instead —
+still findable with `-c instructions`, never arriving unsolicited. Same shape as
+`administration` in `personal.yml`, which ignores `Identifiants*.md` because
+`credentials` holds them.
 
 The `context:` blurb of each collection is not decorative: QMD feeds it to query
 expansion and displays it with every result. It is read **live from the YAML** —

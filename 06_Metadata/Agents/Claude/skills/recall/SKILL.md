@@ -29,7 +29,7 @@ and the raw Claude Code JSONL under
 
 ## What It Does
 
-- **Topic queries**: QMD hybrid search (BM25 + vector + reranking) across the astro collections — `equipment`, `targets`, `techniques`, `processing`, `sessions`, `reference`, `plans`. Session transcripts are opt-in via `-c transcripts`.
+- **Topic queries**: QMD hybrid search (BM25 + vector + reranking) across the astro collections — `equipment`, `targets`, `techniques`, `processing`, `sessions`, `reference`, `plans`. Two collections are opt-in: `-c transcripts` (session exports) and `-c instructions` (the vault's CLAUDE.md files).
 - **One Thing synthesis**: after presenting results, synthesizes the single most impactful next action based on what has momentum, what's blocked, and what's closest to done. Specific, not generic.
 
 **All commands use the isolated `--index astro` QMD index.** Without that flag QMD

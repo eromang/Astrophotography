@@ -14,7 +14,7 @@ Semantic search across all astro vault collections using QMD hybrid search (BM25
 
 - Searches the astro collections by default: `equipment`, `targets`, `techniques`, `processing`, `sessions`, `reference`, `plans`
 - **All commands use the isolated `--index astro` QMD index.** Without that flag QMD falls back to the default index, which is rooted entirely in the cyber vault — the search would answer with cyber notes instead of failing. Never omit it.
-- `transcripts` (Claude Code session exports) is out of scope by default — reach it explicitly with `-c transcripts`
+- Two collections are out of default scope and reachable only with `-c`: `transcripts` (Claude Code session exports) and `instructions` (the vault's own CLAUDE.md files)
 - Optional collection filter with `-c <collection>`
 - Returns ranked results with relevance scores
 - Offers to read top results
@@ -53,10 +53,31 @@ qmd --index astro query "<query>" -c <collection> --files -n 10
 > If `qmd query` errors on the reranker context size for a long document, fall back to
 > `qmd --index astro search "<query>" --files -n 10` (BM25, no reranking).
 
-> This index is small (~210 documents). An unscoped query spreads across seven
-> collections and a precise note can fall out of the top 10 while ranking #2 within
-> its own collection. When the user's question clearly targets one collection, pass
-> `-c` — or re-run scoped if the unscoped top 10 looks off-topic.
+### When to scope with `-c`
+
+This index holds ~210 documents across seven default collections. That is small
+enough that an unscoped query spreads thin: **a query can miss a document it names
+outright.** Measured 2026-07-31 — `filtre quadband Antlia` ranks
+`01_Equipment/Filters/Antlia-FQuad.md` **#2 with `-c equipment`** and **outside the
+top 10 without a scope**. Scoping is not a refinement here, it is often the condition
+of the recall.
+
+Pass `-c` whenever the question clearly belongs to one collection:
+
+| The question is about… | Scope |
+|---|---|
+| a piece of gear, a filter, a camera, the mount — also ASIAIR, Stellarium, GraXpert (filed under Accessories) | `-c equipment` |
+| a sky object: visibility, framing, accumulated integration, which nights it was shot | `-c targets` |
+| how many hours on a target, campaign history, does it fit the FOV, balcony horizon, planning rules, mount diagnostics, sampling/SNR theory | `-c techniques` |
+| PixInsight workflows, per-module references, QA gates, calibration masters | `-c processing` |
+| what happened on a given night, weather, accepted subs, a processing run, a campaign | `-c sessions` |
+| the imported third-party tutorials or the README | `-c reference` |
+| why a workflow was designed the way it is (specs and plans, March 2026) | `-c plans` |
+| a past working decision — when and why something was done | `-c transcripts` (opt-in) |
+| the vault's own conventions: tag taxonomy, naming, frontmatter contracts | `-c instructions` (opt-in) |
+
+If the unscoped top 10 comes back off-topic, do not report "nothing found" — re-run
+with the scope the question points to.
 
 ### Step 3: Format Results
 

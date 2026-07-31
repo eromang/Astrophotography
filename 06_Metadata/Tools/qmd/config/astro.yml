@@ -56,12 +56,16 @@ collections:
   sessions:
     path: /Users/ericromang/Documents/Obsidian/Astrophotography/05_Sessions
     pattern: "**/*.md"
+    ignore:
+      - "**/CLAUDE.md"          # -> the `instructions` collection (opt-in)
     context:
       "/": "Journal daté de l'activité réelle, classé par année puis par type. Capture : une note par nuit, avec lieu, matériel, phase et illumination de la Lune, crépuscules, météo et seeing, cibles, poses acceptées et rejetées, plus le bloc `integrations:` qui alimente Integration-Budget et Campaign-Timeline. Processing : une note par run de traitement, avec le logiciel et les cibles traitées. Campaigns : agrégats multi-nuits sur une même cible. Templates : gabarits de notes de session. Les nuits annulées ou NOGO y figurent aussi, avec leur raison — c'est la source de vérité factuelle sur ce qui a été imagé et sur ce qui ne l'a pas été. Les cartes de champ du dossier Finder-Charts sont des PNG et ne sont donc pas indexées ici. À ne pas confondre avec les transcripts d'agent de la collection `transcripts`."
 
   reference:
     path: /Users/ericromang/Documents/Obsidian/Astrophotography
     pattern: "*.md"
+    ignore:
+      - "**/CLAUDE.md"          # -> the `instructions` collection (opt-in)
     context:
       "/": "Les quatre fichiers de la racine du vault, rien d'autre. README, CLAUDE.md (conventions du vault, taxonomie de tags, contrats de frontmatter des notes de session), et deux tutoriels PixInsight importés de sources tierces : palette Hubble en OSC double bande étroite — écrit pour des filtres L-Synergy et L-Extreme qui ne sont pas ceux du setup — et traitement d'Omega Centauri. Ces deux tutoriels sont de la documentation externe, pas la pratique maison : les workflows qui font foi sont dans la collection `processing`."
 
@@ -70,6 +74,28 @@ collections:
     pattern: "**/*.md"
     context:
       "/": "Quatre documents de conception produits par la méthode superpowers en mars 2026 : une spec puis un plan d'implémentation pour l'amélioration du workflow QuadBand-OSC, une spec puis un plan pour le workflow HDR. Ce sont des artefacts de projet — intention, alternatives écartées, découpage en étapes — et non la procédure qui fait foi, laquelle vit dans la collection `processing`. À consulter pour retrouver le « pourquoi » d'un choix de traitement, pas le « comment »."
+
+  # Fichiers d'instructions de l'agent, hors scope par défaut.
+  #
+  # Mesuré le 2026-07-31 sur « règles avant de planifier une nuit » : CLAUDE.md
+  # sortait 1er à 0,88 et 05_Sessions/CLAUDE.md 2e à 0,56, devant la vraie note
+  # de contenu Capture-Planning-Rules à 0,43. Ce sont des consignes destinées à
+  # l'agent, pas de la connaissance astronomique, et le CLAUDE.md racine est de
+  # toute façon chargé en contexte à chaque session : le retrouver par recherche
+  # est redondant, et il écrase le contenu réel.
+  #
+  # Indexés quand même plutôt qu'exclus : le CLAUDE.md racine EST la référence
+  # des conventions du vault — taxonomie de tags, règles de nommage, contrats de
+  # frontmatter — et « quelles sont les conventions de nommage ici » est une
+  # question légitime. Un trou silencieux dans l'index coûte plus cher qu'un `-c`
+  # à taper. Même forme que `administration` dans personal.yml, qui ignore
+  # `Identifiants*.md` parce que la collection `credentials` les tient.
+  instructions:
+    path: /Users/ericromang/Documents/Obsidian/Astrophotography
+    pattern: "**/CLAUDE.md"
+    includeByDefault: false
+    context:
+      "/": "Fichiers CLAUDE.md du vault — consignes destinées à l'agent, pas connaissance astronomique. Le fichier racine porte les conventions du vault : structure des types de notes et templates associés, taxonomie de tags, règles de nommage, contrats de frontmatter YAML, table de routage des questions analytiques, contexte matériel et lieu d'observation. Celui de 05_Sessions porte les contrats `integrations:` et `planned_start:` / `planned_end:` des notes de capture. Hors scope par défaut à dessein — n'y aller qu'avec `-c instructions`, typiquement pour une question sur les conventions du vault lui-même."
 
   # Transcripts d'agent : hors scope par défaut, comme la collection `sessions`
   # du vault cyber. Ce sont des échanges de travail, pas de la connaissance —
