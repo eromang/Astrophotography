@@ -111,7 +111,10 @@ Not slash commands — invoked directly from the shell. Run from repo root.
 
 ### Available Skills
 
-Vault skills live in `06_Metadata/Agents/Claude/skills/` and are exposed to Claude Code through symlinks in `~/.claude/skills/`. If a vault skill doesn't appear in the session's skill list, check that its symlink still resolves — it is not declared anywhere else.
+Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project scope through `.claude/skills`, a symlink to that directory — same wiring as `.claude/commands`. Verified 2026-07-31: `obsidian-markdown`, `recall`, `related-notes`, `sync-claude-sessions` and `vault-search` all resolve and appear in the session's skill list. If one stops appearing, check that symlink first — the skills are not declared anywhere else.
+
+> [!warning] `vault-search` and `recall` topic mode have no index for this vault
+> Both query QMD, whose collections are all rooted in another vault — none point here. A topic query from this vault returns *that* vault's notes, not astro ones. `recall` temporal mode reads Claude Code's JSONL directly and is unaffected.
 
 ### Data Views & Atlases
 
