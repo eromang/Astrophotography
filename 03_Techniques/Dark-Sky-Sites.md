@@ -398,9 +398,9 @@ This is a genuine **5th preset candidate** alongside `balcony`/`schwebach`/`wahl
 | 234° | SW (centre) | 5° | Open across the road |
 | 270° | W | 10° | Trees start |
 | 300° | WNW | 13° | Tree line |
-| 302° | WNW (right edge) | 15° | Right wall blocks beyond |
+| 302° | WNW (right edge) | 15° | **Frosted-glass divider (~2 m)** to the neighbour's terrace (LOT 031) — right/West side; opaque for imaging, blocks beyond |
 
-Linear interpolation between points. **Practical implication:** SE-rising low targets (M16/M17 entering at az 120–135°) lose ~15–20 min/night to the building. South-transit targets at altitude ≥ 25° get full window. Beyond az 302°, the right-side wall blocks completely (no NW/N/NE access).
+Linear interpolation between points. **Practical implication:** SE-rising low targets (M16/M17 entering at az 120–135°) lose ~15–20 min/night to the building. South-transit targets at altitude ≥ 25° get full window. Beyond az 302°, the right-side edge blocks completely (no NW/N/NE access) — this "right wall" is a **~2 m frosted-glass divider** separating the terrace from the neighbour's (LOT 031), on the **right/West** side as you step onto the balcony. It is the terrace's only *near* obstruction: opaque to imaging, so treat it as a solid 2 m wall. Keep the tripod toward the **left/East (open-pignon) half** — from centre or left it stays below the WNW tree line (~13°) and costs nothing; only setting up right next to it would clip the WNW badly. The open pignon (left/East, az ~120°) has no near wall; the ESE limit there is the distant neighbour building (25°).
 
 ![[balcony-fov.png]]
 
