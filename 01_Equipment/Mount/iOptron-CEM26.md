@@ -17,6 +17,11 @@ tags:
 
 Center-balanced equatorial mount. Primary mount for deep sky imaging with the [[RedCat-51]] + [[ASI2600MCPro]] rig.
 
+> [!info] Being sold (2026-08-15)
+> This mount and the [[iOptron-LiteRoc-Tripod]] are being sold as a single lot to move to a lighter
+> harmonic mount. Listing text, pricing and distribution plan: [[CEM26-Sale-2026]].
+> Set `status: retired` here once the sale completes.
+
 - [iOptron product page](https://www.ioptron.com/product-p/c261b1.htm)
 
 ---
@@ -67,7 +72,7 @@ Center-balanced equatorial mount. Primary mount for deep sky imaging with the [[
 |---------------|-------|
 | Latitude adjustment | 0° to 60° |
 | Azimuth adjustment | ±6° |
-| Polar scope | AccuAlign optical polar scope |
+| Polar scope | **iPolar electronic polar scope** (dedicated hardware fitted — confirmed 2026-08-15) |
 | Level indicator | Bubble level |
 
 ### Connectivity
@@ -147,7 +152,7 @@ Autoguiding is **mandatory** for deep sky imaging at this focal length.
 ## Setup Procedure
 
 1. Level tripod (bubble level)
-2. Rough polar alignment (AccuAlign polar scope or iPolar)
+2. Rough polar alignment ([[#iPolar electronic polar scope|iPolar]] — Windows only, see below)
 3. Attach counterweight, balance RA axis
 4. Attach imaging rig, balance DEC axis
 5. Precise polar alignment via plate solving ([[ASIAIR]])
@@ -314,12 +319,29 @@ Stdlib-only (no `pip install` needed). Tested via `python3 -m unittest scripts.t
 >
 > `mount.py` remains a local-only tool on the MacBook for ad-hoc diagnostics (`status`, `health`, `firmware`, `unpark`, `timesync`, `log`) when ASIAIR is *not* connected — and when the RTC backup battery has drifted the clock and the ASIAIR app isn't open to push time. See [[../../03_Techniques/Capture-Planning-Rules#Single-client invariant — mount.py vs ASIAIR]] for the operational rule.
 
-### iPolar Software
+### iPolar electronic polar scope
 
-- [iPolar download](https://www.ioptron.com/product-p/c261b1.htm)
-- Electronic polar alignment tool (alternative to optical polar scope)
+**This mount is fitted with the dedicated iPolar hardware** (confirmed 2026-08-15) — a USB camera
+built into the RA axis in place of the optical polar scope. There is no eyepiece and nothing to look
+through; alignment is done on a computer screen. The spec table previously listed an *AccuAlign
+optical polar scope*, which was wrong.
 
-Software in `01_Equipment/Manuals/CEM26/iPolar-Software/`.
+- Software: `01_Equipment/Manuals/CEM26/iPolar-Software/3339_iOptron_iPolar.exe`
+- Manual: [iPolar operation manual](../Manuals/CEM26/Manual/3339_iPolarOperationManual.pdf)
+- [iPolar download / product page](https://www.ioptron.com/product-p/c261b1.htm)
+
+> [!warning] Windows-only — unusable from the MacBook as it stands
+> `3339_iOptron_iPolar.exe` is a Windows binary. There is no macOS build and no ASIAIR integration:
+> the ASIAIR cannot drive iPolar, so the hardware sits idle in the normal balcony workflow. Using it
+> requires a Windows machine, a VM, or a Windows laptop at the rig.
+>
+> In practice the routine alignment path is **step 5 — plate-solved polar alignment via [[ASIAIR]]**,
+> which needs neither iPolar nor an optical scope. iPolar's value is as an **independent second
+> opinion**: it measures polar error through the mount's own optics, with no dependency on the ASIAIR,
+> the WiFi bridge, or the guide camera.
+>
+> That independence is worth remembering while the failures documented in [[2026-08-12-Capture]] are
+> still unresolved — it is the one alignment check that shares no components with the suspect chain.
 
 ### ASCOM Driver & iOptron Commander
 

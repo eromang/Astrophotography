@@ -18,6 +18,10 @@ tags:
 
 Dedicated tripod for the [[iOptron-CEM26]] mount. Lightweight steel construction designed for the CEM26 and GEM28 mount heads.
 
+> [!info] Being sold (2026-08-15)
+> Sold as a single lot with the [[iOptron-CEM26]] — see [[CEM26-Sale-2026]].
+> Set `status: retired` here once the sale completes.
+
 ---
 
 ## Specifications
