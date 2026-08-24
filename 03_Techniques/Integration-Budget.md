@@ -11,6 +11,12 @@ Accumulated integration (hours) per target across all capture sessions, rendered
 
 > [!info] Data source
 > Each capture session in `05_Sessions/` carries an `integrations:` array — one entry per target/filter, with `minutes` for that night. This page sums those entries.
+>
+> **Nights counts only nights that produced data** (`minutes > 0`). Cancelled sessions keep their
+> entries at `minutes: 0` per [[Capture-Planning-Rules#8. Post-session bookkeeping|rule 8]], so the
+> target still appears in the table at 0.0 h — the plan is on record, but it does not count as a night.
+> *(Guard added 2026-08-12: before it, every cancelled session inflated this column — Mel 111 read
+> 5 nights for a single real one, M16 read 4 nights for zero hours.)*
 
 ---
 
@@ -33,10 +39,14 @@ for (const s of sessions) {
   for (const i of s.integrations) {
     const key = String(i.target || "").trim();
     if (!key) continue;
+    const mins = Number(i.minutes) || 0;
     if (!byTarget[key]) byTarget[key] = { minutes: 0, filters: new Set(), nights: new Set() };
-    byTarget[key].minutes += Number(i.minutes) || 0;
+    byTarget[key].minutes += mins;
     if (i.filter) byTarget[key].filters.add(String(i.filter));
-    byTarget[key].nights.add(String(s.file.name));
+    // Only a night that actually produced data counts. Cancelled sessions keep their
+    // integrations entries at `minutes: 0` (Capture-Planning-Rules rule 8) — without this
+    // guard they inflate the Nights column with nights that captured nothing.
+    if (mins > 0) byTarget[key].nights.add(String(s.file.name));
   }
 }
 

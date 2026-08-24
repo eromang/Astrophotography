@@ -69,12 +69,19 @@ const rows = sessions.map(s => {
 
 dv.table(["Session", "Date", "Target(s)", "Filter(s)", "Integration"], rows);
 
-const totalH = sessions.array().reduce(
-  (a, s) => a + s.integrations.reduce((x, i) => x + (Number(i.minutes) || 0), 0),
-  0
-) / 60;
+const minutesOf = (s) => s.integrations.reduce((x, i) => x + (Number(i.minutes) || 0), 0);
+const totalH = sessions.array().reduce((a, s) => a + minutesOf(s), 0) / 60;
 
-dv.paragraph(`**${sessions.length} capture sessions logged**, totalling **${totalH.toFixed(1)} h** of integration.`);
+// Cancelled sessions keep their integrations entries at `minutes: 0` (Capture-Planning-Rules
+// rule 8), so they legitimately appear as rows in this log — but they must not be counted as
+// sessions that produced data. Same guard as the Nights column in [[Integration-Budget]].
+const produced = sessions.array().filter(s => minutesOf(s) > 0).length;
+const cancelled = sessions.length - produced;
+
+dv.paragraph(
+  `**${produced} capture sessions produced data**, totalling **${totalH.toFixed(1)} h** of integration`
+  + (cancelled > 0 ? ` · ${cancelled} planned session${cancelled > 1 ? "s" : ""} listed at 0.0 h (cancelled — kept for history).` : ".")
+);
 ```
 
 > Dead-season sessions (no `integrations:` block) are intentionally omitted — if you need the full list including blanks, widen the Dataview filter to `p.type === "capture-session"` only.
