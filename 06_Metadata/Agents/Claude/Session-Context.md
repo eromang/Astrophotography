@@ -50,6 +50,19 @@ Astrophotography knowledge base. See `CLAUDE.md` at root for full conventions.
 
 ---
 
+## 🔴 Open — read these first (as of 2026-08-24)
+
+| Item | File | State |
+|---|---|---|
+| **Mount failure, root cause NOT established** | [[2026-08-12-Capture]] § Post-mortem | Session of 12/13 Aug lost every frame. Guide calibration came out non-orthogonal from the first attempt, guiding collapsed, meridian flip failed, then the ASIAIR **retried the same failing slew 140× over 2 h 18**. Every mount command class failed — slew, sync, stop-tracking, goto-home. **Two live hypotheses (H1 ASIAIR v3.0 regression / H2 WiFi bridge or mount).** The discriminating test — `scripts/mount.py status` + `health` with the ASIAIR **off** — **has not been run**. Do not assert a cause before it has. |
+| **ASIAIR upgraded to v3.0** | `01_Equipment/Accessories/ASIAIR.md` | Upgrade preceded the failure. The [ZWO thread](https://bbs.zwoastro.com/d/26961-asiair-v30-has-been-released) (124 posts) shows v3.0 is **not** universally broken — many clean nights reported — but real regressions exist (device discovery, UI freezes, guide-calibration glitch, plate-solve failures). **No report there matches a total mount-command failure.** Rollback path to 2.5.2 documented in the post-mortem. |
+| **Mount safety — coordinates likely desynced** | [[2026-08-12-Capture]] | Session ended with the flip incomplete, `GoTo Home POS failed`, `Stop Tracking failed`. CEM26 has no encoder memory. **Re-anchor the OTA to home by hand + 8409 → Set Zero Position before any powered slew.** |
+| **Selling the CEM26 + iPolar + LiteRoc** | [[CEM26-Sale-2026]] | Listing written in FR/DE/EN, distribution plan done, **pickup-only in Luxembourg — no shipping**. Listed at 950 €. **Not yet published**: the *Condition* sections and the pre-listing checklist are still open. Replacement under consideration: **ZWO AM3N + TC40**, 2 089 € at Astroshop, net ≈ 1 070–1 240 € after sale. |
+| **The Veil has never been captured** | [[NGC6960-Western-Veil]] · [[NGC6992-Eastern-Veil]] | `total_integration: TBD` is **accurate**, not an oversight. [[2026-07-27-Capture]], [[2026-08-11-Capture]] and [[2026-08-12-Capture]] were all planned and all produced zero usable frames. The next clear moonless night is **night 1**, not night 4. |
+| **Camera rotation is ~71°, not 0°** | [[2026-08-12-Capture]] | 15 plate solves on 12 Aug all report **70,2°–71,8°**. Framing survived (the Cygnus Loop is near-circular), but the FQuad master flats cannot be assumed to match. **Shoot fresh flats at whatever angle the next session uses.** |
+
+---
+
 ## Active Work
 
 | Item | File | Status |
@@ -94,7 +107,13 @@ External SSD: `/Volumes/T7/Astrophotography/`
 10. 🔴 **Apply a process to the IMAGE, not a preview.** If a preview tab is the active view when you Execute, the process only affects that preview and the **saved image is unchanged** — the #1 cause of "the operation did nothing". Drag the process's blue ◺ (New Instance) triangle directly onto the main image.
 11. **BackgroundNeutralization overshoots/darkens on stretched frame-fillers.** Neutralise a **green** cast with SCNR (0.3–0.5), a **blue/red** cast with a **PixelMath offset subtraction** (`G−(G−R)`, `B−(B−R)` from the measured dark-background medians) — deterministic, no darkening. See [[RGB-Workflow]] 3.2 / [[QuadBand-OSC-Workflow]] 4.3.
 12. **BXT Sharpen — keep Adjust Star Halos ≥ 0 on fields with bright red/orange giants.** A *negative* Adjust-Halos value darkens the halo unevenly across channels → **red rings** on genuinely-red stars (M13 2026-07-06). PSF correction + gentle Sharpen Stars (0.10) already cut halos 32% at Adjust 0. `star_halos.py` is **colour-blind** — its negative suggestion is "inspect", not "apply". → [[GlobularCluster-Workflow]] Phase 2, [[Star-Halos]].
-13. **On a globular, SXT leaves ~88% of the unresolved core glow in `starless`** — it only removes *resolved* point sources. So starless is noise + core glow (not empty): denoise it, stretch it gently. Split-stretch (Bill's on starless + SetiAstro on stars) beats GHS/HDRMT for a **modest, unclipped** core. → [[GlobularCluster-Workflow]] Phases 4–5.
+13. **ASIAIR Custom Suffix must be `FQuad` or `LPro` — exactly.** The suffix is the only place the
+    filter is recorded (no EFW → the FITS `FILTER` keyword is left blank). `set_filter.py` reads the
+    token out of the *filename*, and WBPP groups by that string against masters named
+    `…FILTER-FQuad_…` / `…FILTER-LPro_…`. A near-miss like `Quad` raises **no error** — WBPP just
+    treats it as a different filter and **applies no flats at all**. Silent failure, visible only as
+    uncorrected vignetting in the final stack. `ASIAIR.md` said "swap to `Quad`" until 2026-08-12.
+14. **On a globular, SXT leaves ~88% of the unresolved core glow in `starless`** — it only removes *resolved* point sources. So starless is noise + core glow (not empty): denoise it, stretch it gently. Split-stretch (Bill's on starless + SetiAstro on stars) beats GHS/HDRMT for a **modest, unclipped** core. → [[GlobularCluster-Workflow]] Phases 4–5.
 
 ---
 
@@ -124,6 +143,16 @@ Live, derived views — don't duplicate, route analytics questions here.
 | `03_Techniques/Campaign-Timeline.md` | Mermaid Gantt per target + Dataview chronological log of every capture session | Same `integrations:` array |
 | `03_Techniques/FOV-Atlas.md` | RedCat 51 FOV rectangles overlaid on the full sky (balcony-reachable vs blocked), plus Stellarium Oculars workflow | `scripts/fov_atlas.py` — inline `CATALOG` + `ra_deg`/`dec_deg` from `02_Targets/` |
 | `03_Techniques/Seasonal-Calendar.md` | Month-by-month target selection, yearly visibility heatmap, dark-window calendar | Static; charts regenerated via matplotlib |
+| `03_Techniques/Perseids-From-Balcony.md` | Why the Perseid radiant is permanently blocked from the balcony, and the instrument arithmetic | Static (2026-08-12) |
+| `01_Equipment/Mount/CEM26-Sale-2026.md` | Listing (FR/DE/EN), platform plan, pricing for the CEM26 lot | Static |
+
+> [!warning] Nights columns count only nights that produced data (guard added 2026-08-12)
+> Cancelled sessions keep their `integrations:` entries at `minutes: 0` per
+> [[Capture-Planning-Rules#8. Post-session bookkeeping|rule 8]]. Before the guard, every cancelled
+> session inflated the counts — Mel 111 read **5 nights for 1 real one**, M16 read **4 nights for
+> zero hours**. Both [[Integration-Budget]] (Nights column) and [[Campaign-Timeline]] (summary line,
+> which now separates "produced data" from "cancelled, listed at 0.0 h") filter on `minutes > 0`.
+> **Do not remove those guards.** The *Hours* totals were always correct and did not change.
 
 **Conventions:**
 - Adding/updating integration hours → edit `integrations:` in the relevant session file; Dataview views refresh live.
