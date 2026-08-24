@@ -176,7 +176,20 @@ Customized FITS file name fields enabled in the ASIAIR app:
 | Gain | ON |
 | Temperature | ON |
 | Camera Angle | OFF (disabled 2026-04-19 — no Camera Angle Adjuster (CAA) in the train, so the value would be static and adds filename noise) |
-| Custom Suffix | `LPro` (set 2026-04-19 for upcoming [[Optolong-LPro]] sessions; swap to `Quad` when using [[Antlia-FQuad]]) |
+| Custom Suffix | `LPro` for [[Optolong-LPro]] · **`FQuad`** for [[Antlia-FQuad]] — see the exact-match warning below |
+
+> [!warning] The suffix must match the master flats' filter name **exactly**
+> Valid values are **`LPro`** and **`FQuad`**. Nothing else.
+>
+> The suffix is the only place the filter is recorded — there is no EFW, so the ASIAIR leaves the FITS
+> `FILTER` keyword blank. `scripts/set_filter.py` reads the token out of the **filename** and writes it
+> into the header, and WBPP then groups by that string. The masters in [[Master-Library]] are named
+> `masterFlat_…FILTER-**FQuad**_…` and `…FILTER-**LPro**_…`.
+>
+> A near-miss such as `Quad`, `FQ`, `Antlia` or `L-Pro` does not raise an error — WBPP simply treats it
+> as a different filter and **applies no flats at all**. The failure is silent and only shows up as
+> uncorrected vignetting and dust shadows in the final stack. *(Corrected 2026-08-12: this line
+> previously said "swap to `Quad`", which would have triggered exactly that.)*
 
 Resulting file name pattern (current config — angle disabled, `LPro` suffix):
 
@@ -444,3 +457,4 @@ Observed at the panel during imaging with mount + camera + dew heater at 100%:
 - [ASIAIR quick guide (PDF)](01_Equipment/Manuals/ASIAIR/Manuals/ZWO_ASIAIR_Quick_Guide.pdf)
 - [ASIAIR user manual (original) (PDF)](01_Equipment/Manuals/ASIAIR/Manuals/ZWO_ASIAIR_User_Manual.pdf)
 - [How to restore ASIAIR OS (PDF)](01_Equipment/Manuals/ASIAIR/Manuals/How_to_Restore_ASIAIR_OS.pdf)
+- [**ASIAir The Missing Manual v1.9** (PDF)](01_Equipment/Manuals/ASIAIR/Manuals/ASIAir_Missing_Manual_1.9.pdf) — Nicholas Loveday, May 2026, 68 pp. Community manual; far more useful than ZWO's own. §25 covers version rollback, Appendix 2 is a catalogue of known issues. Cited throughout [[2026-08-12-Capture]].
