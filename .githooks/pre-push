@@ -1,0 +1,24 @@
+#!/bin/sh
+# Advisory pre-push: runs the scripts/ test suite and reports, never blocks.
+# The push goes through whatever the result. Skip entirely with --no-verify.
+# Installed by scripts/install-git-hooks.sh (.git/hooks/ is not versioned).
+
+root=$(git rev-parse --show-toplevel) || { echo "[pre-push] cannot locate repo root; tests NOT run" >&2; exit 0; }
+cd "$root" || { echo "[pre-push] cannot cd to $root; tests NOT run" >&2; exit 0; }
+
+if ! probe=$(python3 -c 'import pytest' 2>&1); then
+    echo "[pre-push] pytest not importable by python3; tests NOT run (this is not a pass)" >&2
+    printf '%s\n' "$probe" >&2
+    exit 0
+fi
+
+echo "[pre-push] running test suite (advisory)..." >&2
+out=$(python3 -m pytest -q 2>&1)
+rc=$?
+printf '%s\n' "$out" | tail -n 15 >&2
+case $rc in
+    0) echo "[pre-push] tests OK (pytest rc=0)" >&2 ;;
+    5) echo "[pre-push] WARNING: pytest collected no tests (rc=5)" >&2 ;;
+    *) echo "[pre-push] WARNING: tests did not pass (pytest rc=$rc) - push continues, advisory mode" >&2 ;;
+esac
+exit 0

@@ -2,6 +2,17 @@
 
 Utility scripts for the vault. Run from the repo root.
 
+## Running the tests
+
+Each `test_<name>.py` sits next to `<name>.py`. A bare `pytest` from the repo root runs them all (config: root `pytest.ini`, `testpaths = scripts`; `scripts/conftest.py` puts this directory on `sys.path`; cache kept in `~/.cache/pytest/astrophotography`, outside the vault).
+
+```bash
+python3 -m pytest -q                     # whole suite; mount live tests skip unless MOUNT_TEST_LIVE=1
+sh scripts/install-git-hooks.sh          # once per clone: links .githooks/pre-push into .git/hooks/
+```
+
+The pre-push hook is **advisory**: it runs the suite and prints the result, the push goes through either way (`git push --no-verify` skips it).
+
 ## fov_atlas.py — RedCat 51 FOV atlas
 
 Mollweide all-sky PNG showing a RedCat 51 frame (5.4° × 3.6°) at each catalogued target. Blue = balcony-reachable, red = blocked (Dec > 55° or too-high transit).
