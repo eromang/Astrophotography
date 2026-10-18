@@ -107,11 +107,11 @@ Not slash commands — invoked directly from the shell. Run from repo root.
 | `python3 scripts/fov_atlas.py` | Regenerate the RedCat 51 FOV all-sky atlas PNG |
 | `python3 scripts/cull.py <folder>` | Directory light-frame quality culler (SubFrameSelector-equivalent); ranks + auto-rejects outliers, `--apply` moves rejects. Used by `/process-object`. See [[Frame-Culling]]. |
 | `python3 scripts/graxpert.py <master>` | Headless GraXpert background extraction + `gradient_check` QA gate (`imprint_corr`); `--sweep` picks the best smoothing. See [[GraXpert-Auto]]. |
-| `python3 scripts/mount.py {status\|health\|firmware\|unpark\|timesync\|log}` | CEM26 read-only diagnostics + safe config — local MacBook tool only. **Don't run while ASIAIR is connected via TCP** (broadcast bridge — see [[Capture-Planning-Rules#Single-client invariant — mount.py vs ASIAIR]]). |
+| `python3 scripts/mount.py {status\|health\|firmware\|unpark\|timesync\|log}` | CEM26 diagnostics + safe config — local MacBook tool only. No slews (`goto`/`park` were removed), but **`unpark` is not read-only**: it clears the park flag and starts sidereal tracking; `timesync` writes mount config. **Don't run while ASIAIR is connected via TCP** (broadcast bridge — see [[Capture-Planning-Rules#Single-client invariant — mount.py vs ASIAIR]]). |
 
 ### Available Skills
 
-Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project scope through `.claude/skills/` — a real directory holding **one symlink per skill**, unlike `.claude/commands`, which is a single symlink to its whole directory. Verified 2026-07-31: `obsidian-markdown`, `recall`, `related-notes`, `sync-claude-sessions` and `vault-search` all resolve and appear in the session's skill list. If one stops appearing, check its symlink first — the skills are not declared anywhere else. Adding a skill means adding both the directory and its symlink.
+Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project scope through `.claude/skills/` — a real directory holding **one symlink per skill**, unlike `.claude/commands`, which is a single symlink to its whole directory. Verified 2026-07-31, re-verified 2026-10-18: `obsidian-markdown`, `recall`, `related-notes`, `sync-claude-sessions` and `vault-search` all resolve and appear in the session's skill list. If one stops appearing, check its symlink first — the skills are not declared anywhere else. Adding a skill means adding both the directory and its symlink.
 
 > [!warning] QMD searches must carry `--index astro`
 > This vault has its own QMD index. Without the flag, `qmd` uses the default index, which is rooted entirely in another vault — a search does not fail, it answers with that vault's notes. `vault-search`, `related-notes` and `recall` all carry the flag in every command; keep it there.
@@ -139,4 +139,4 @@ Canonical routing for analytics questions — don't rebuild; update the underlyi
 2. Only use tags from the taxonomy above
 3. Use `[[wikilinks]]` for internal references, `[text](url)` for external
 4. Place notes in the correct folder per the routing table
-5. Do not commit files in `.gitignore` (Claude-Sessions, scripts, settings)
+5. Do not commit files in `.gitignore`. As of 2026-10-18 it ignores: `06_Metadata/Agents/Claude/Claude-Sessions/`, `06_Metadata/Agents/Claude/state/`, `.claude/settings.local.json`, `.obsidian/`, `Markwhen/`, `*-mount-log.json` (mount.py telemetry), `__pycache__/` and `*.pyc`, `.DS_Store`. **`scripts/` is versioned** (every `.py`, its tests, `conftest.py`, `install-git-hooks.sh`); only its `__pycache__/` is ignored. `.claude/settings.json` is versioned too. Four patterns match nothing today (`06_Metadata/Agents/Claude/settings.json`, `…/settings.local.json`, `…/skills/recall/scripts/`, `…/skills/sync-claude-sessions/scripts/`): none of those paths exist. `.gitignore` itself is the source of truth: re-check it with `git status --ignored` before relying on this list.
