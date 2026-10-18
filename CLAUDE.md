@@ -59,7 +59,7 @@ All notes must have YAML frontmatter with at minimum: `title`, `type`, `tags`.
 - Tags: no `#` prefix — `- equipment/imaging`
 - Lists: use `-` (not `*` or `+`)
 
-`capture-session` notes carry two additional required blocks — `integrations:` (source of truth for [[Integration-Budget]] and [[Campaign-Timeline]]) and `planned_start:` / `planned_end:` (read by the MacBot mount-log scheduler). Their full contracts are in `05_Sessions/CLAUDE.md`, loaded automatically whenever you work with a file under `05_Sessions/`. **Read it before writing or editing any session note.**
+`capture-session` notes carry two additional required blocks — `integrations:` (source of truth for [[Integration-Budget]] and [[Campaign-Timeline]]) and `planned_start:` / `planned_end:` (read by the MacBot mount-log scheduler). Their full contracts are in `05_Sessions/CLAUDE.md`, loaded automatically whenever you work with a file under `05_Sessions/`, and also on `06_Metadata/Templates/CAPTURE_SESSION_TEMPLATE.md` through the rule symlink `.claude/rules/session-contracts.md` (verified 2026-10-18 with headless runs). **Read it before writing or editing any session note.**
 
 ---
 

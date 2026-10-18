@@ -1,6 +1,11 @@
+---
+paths:
+  - "06_Metadata/Templates/CAPTURE_SESSION_TEMPLATE.md"
+---
+
 # CLAUDE.md — 05_Sessions
 
-Frontmatter contracts specific to session notes. Loaded automatically when working with files under `05_Sessions/`. General vault rules (tag taxonomy, naming, routing) stay in the root [CLAUDE.md](../CLAUDE.md).
+Frontmatter contracts specific to session notes. Loaded two ways: natively as a nested CLAUDE.md when working with files under `05_Sessions/`, and as the path-scoped rule `.claude/rules/session-contracts.md` (a symlink to this file, scoped by the `paths:` above) when working on the capture-session template, which lives outside `05_Sessions/`. Claude Code documents `paths:` only for rule files, not for a nested CLAUDE.md, so the frontmatter takes effect through the rule. General vault rules (tag taxonomy, naming, routing) stay in the root [CLAUDE.md](../CLAUDE.md).
 
 ---
 
