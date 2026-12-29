@@ -13,5 +13,30 @@
     "ask": [
       "Bash(git push*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/06_Metadata/Tools/qmd/qmd_refresh.sh\" start; exit 0",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/06_Metadata/Tools/qmd/qmd_refresh.sh\" stop",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
   }
 }

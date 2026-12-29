@@ -66,3 +66,15 @@ hashes already have embeddings" after a full blurb rewrite).
 
 Reindexing *is* required when vault documents change, which the collections pick up
 on `qmd --index astro update`.
+
+## Automatic refresh (since 2026-12-29)
+
+`../qmd_refresh.sh` runs `update` then `embed` from two hooks in `.claude/settings.json`:
+
+- **SessionStart**: always. Catches notes edited in Obsidian, git pulls and deletions.
+- **Stop**: only if a note changed since the last success (session exports excluded).
+
+A failure is printed at session start and logged to `~/.cache/qmd/astro_refresh.log`.
+The index is refreshed only through Claude sessions opened in this vault: with none
+opened, it ages. Before that date nothing refreshed it, and it had gone 151 days stale.
+Not a launchd job, because macOS denies launchd agents access to `~/Documents`.

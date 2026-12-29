@@ -117,6 +117,8 @@ Vault skills live in `06_Metadata/Agents/Claude/skills/` and load at project sco
 > This vault has its own QMD index. Without the flag, `qmd` uses the default index, which is rooted entirely in another vault — a search does not fail, it answers with that vault's notes. `vault-search`, `related-notes` and `recall` all carry the flag in every command; keep it there.
 >
 > Config: `~/.config/qmd/astro.yml`, versioned copy in `06_Metadata/Tools/qmd/config/`. Seven collections in default scope (`equipment`, `targets`, `techniques`, `processing`, `sessions`, `reference`, `plans`); `transcripts` and `instructions` are opt-in via `-c`. With ~210 documents, an unscoped query can miss a note it names — pass `-c` when the target collection is obvious.
+>
+> Refresh is automatic: `06_Metadata/Tools/qmd/qmd_refresh.sh`, run by the SessionStart and Stop hooks in `.claude/settings.json`. After editing `astro.yml`, run it by hand with `start`.
 
 ### Data Views & Atlases
 
